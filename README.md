@@ -24,7 +24,7 @@ A toolhead upgrade for the **IdeaFormer IR3 V2** belt printer, by **Marcus Dough
 
 ## You also need
 
-- **The part-cooling blower setup.** The blower box and hose parts are in the **[motor cooling repo](https://github.com/Marcdough10/belt-beast-motor-cooling)**, steps 10-13 of its guide. You don't have to build motor cooling to use them.
+- **A CPAP blower kit and hose** for part cooling. The blower runs from the printer's part fan port. No housing is needed.
 - **The right nozzle.** Use the IdeaFormer IR3 V2 nozzle (M6, 7 mm thread, 15 mm long). A standard V6 nozzle is too short.
 
 ## What's here
@@ -43,6 +43,10 @@ A toolhead upgrade for the **IdeaFormer IR3 V2** belt printer, by **Marcus Dough
 - Print the carriage, CPAP duct and LGX bracket in a heat-resistant material. They sit next to the hotend.
 - `Front cover v8.3mf` is a 2-color project: body = filament 1, text = filament 2.
 - `Carriage.3mf` is one solid, already in print orientation.
+
+## Motor cooling
+
+CPAP cooling for the X and Y motors is a separate, optional build: **[belt-beast-motor-cooling](https://github.com/Marcdough10/belt-beast-motor-cooling)**. Its housing can also hold the toolhead's blower.
 
 ## Credits
 
