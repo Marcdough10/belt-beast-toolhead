@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Belt Beast Toolhead Build Guide</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column; each build step is a figure + "you need" hardware strip + numbered instructions. */
+:root {
+  --bg: #f2f3f4;
+  --surface: #ffffff;
+  --fg: #16181b;
+  --muted: #5a6068;
+  --line: #d6d9dd;
+  --accent: #e2550f;          /* Belt Beast orange */
+  --accent-ink: #ffffff;
+  --note-bg: #fff3ea;
+  --note-line: #f3c4a6;
+  --chip-bg: #eceef0;
+  --font-display: "Anton", "Oswald", "Impact", "Arial Narrow", sans-serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111315; --surface: #1a1d20; --fg: #eceef0; --muted: #9aa1a9; --line: #2d3136;
+    --accent: #ff7a33; --accent-ink: #111315; --note-bg: #2a1d14; --note-line: #5c3a24; --chip-bg: #24282c;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111315; --surface: #1a1d20; --fg: #eceef0; --muted: #9aa1a9; --line: #2d3136;
+  --accent: #ff7a33; --accent-ink: #111315; --note-bg: #2a1d14; --note-line: #5c3a24; --chip-bg: #24282c;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 64px;
+}
+.wrap { max-width: 920px; margin: 0 auto; display: grid; gap: 40px; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 400; letter-spacing: 0.02em; text-wrap: balance; margin: 0; line-height: 1.05; }
+h1 { font-size: clamp(2.6rem, 8vw, 4.4rem); text-transform: uppercase; }
+h2 { font-size: clamp(1.8rem, 4.5vw, 2.4rem); text-transform: uppercase; }
+h3 { font-size: 1.45rem; text-transform: uppercase; }
+p { margin: 0; max-width: 68ch; }
+a { color: var(--accent); }
+code, .mono { font-family: var(--font-mono); font-size: 0.88em; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* header */
+.top { padding-top: 36px; display: grid; gap: 18px; }
+.eyebrow { font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.eyebrow b { color: var(--accent); font-weight: 500; }
+.lede { font-size: 1.1rem; color: var(--muted); }
+.hero { background: #fff; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.hero img { display: block; width: 100%; height: auto; }
+.draft { border-left: 4px solid var(--accent); background: var(--note-bg); padding: 12px 16px; border-radius: 0 6px 6px 0; font-size: 0.95rem; }
+
+/* contents */
+nav.toc { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
+nav.toc a { display: grid; gap: 2px; text-decoration: none; color: var(--fg); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; }
+nav.toc a:hover { border-color: var(--accent); }
+nav.toc .n { font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent); letter-spacing: 0.1em; text-transform: uppercase; }
+nav.toc .t { font-family: var(--font-display); font-size: 1.2rem; text-transform: uppercase; letter-spacing: 0.02em; }
+nav.toc .s { font-size: 0.85rem; color: var(--muted); }
+
+/* sections */
+section { display: grid; gap: 22px; }
+.sec-head { display: grid; gap: 8px; border-top: 3px solid var(--fg); padding-top: 14px; }
+.sec-head .kicker { font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 16px 18px; display: grid; gap: 8px; align-content: start; min-width: 0; }
+.panel h3 { font-size: 1.1rem; }
+ul.plain { margin: 0; padding-left: 1.1em; display: grid; gap: 4px; }
+.legend { display: flex; flex-wrap: wrap; gap: 10px 22px; font-size: 0.9rem; color: var(--muted); align-items: center; }
+.swatch { display: inline-block; width: 26px; height: 14px; border-radius: 3px; vertical-align: -2px; margin-right: 6px; }
+.swatch.new { background: var(--accent); }
+.swatch.old { background: #cccccc; border: 1px solid var(--muted); }
+
+/* step 1: one straight-on view per carriage face */
+.face-views { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--line); }
+.face-views figure { margin: 0; background: #fff; border-right: 1px solid var(--line); display: grid; grid-template-rows: auto 1fr; }
+.face-views figure:nth-child(2n) { border-right: 0; }
+.face-views figure:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+.face-views img { display: block; width: 100%; height: auto; }
+.face-views figcaption { padding: 8px 12px; font-size: 0.9rem; background: var(--surface); border-top: 1px solid var(--line); }
+.step-text-wide { border-top: 1px solid var(--line); }
+@media (max-width: 720px) { .face-views { grid-template-columns: 1fr; } .face-views figure { border-right: 0; border-bottom: 1px solid var(--line); } }
+@media print { .face-views img { max-height: 200px; width: auto; max-width: 100%; margin: 0 auto; } }
+/* text-only step (no picture needed) */
+.step-body.text-only { grid-template-columns: 1fr; }
+/* builder photos */
+.step-img.photo { background: #111; justify-content: center; }
+.step-img.photo img { max-height: 620px; width: auto; max-width: 100%; margin: 0 auto; }
+.step-img.photo-pair { display: grid; grid-template-columns: 1fr; gap: 2px; align-content: center; }
+.step-img.photo-pair img { max-height: 420px; }
+@media print { .step-img.photo img { max-height: 250px; } .step-img.photo-pair img { max-height: 160px; } }
+/* teardown photo slots (filled in from the builder's photos) */
+.photo-slot { min-height: 220px; justify-content: center; background: repeating-linear-gradient(135deg, var(--surface), var(--surface) 10px, var(--chip-bg, #eee) 10px, var(--chip-bg, #eee) 20px); }
+.photo-slot span { padding: 10px 14px; font-size: 0.9rem; color: var(--muted, #666); text-align: center; }
+/* render plus real build photos in one step */
+.step-img.mixed { display: grid; grid-template-columns: 1fr 1fr; align-content: start; gap: 2px; }
+.step-img.mixed .full { grid-column: 1 / -1; }
+.step-img.mixed figure { margin: 0; }
+.step-img.mixed img { width: 100%; max-height: none; }
+.step-img.mixed figcaption { font-size: 0.8rem; color: #444; padding: 4px 8px 6px; }
+@media print { #step-5 .step-img img { max-height: 195px; } .step-img.mixed .full img { max-height: 170px; width: auto; max-width: 100%; margin: 0 auto; } .step-img.mixed figure img { max-height: none; } }
+/* step card */
+.step { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; display: grid; break-inside: avoid; page-break-inside: avoid; }
+.step-head { display: flex; align-items: baseline; gap: 14px; padding: 16px 18px 10px; flex-wrap: wrap; }
+.step-num { font-family: var(--font-display); font-size: 2.2rem; color: var(--accent); line-height: 1; font-variant-numeric: tabular-nums; }
+.step-head h3 { flex: 1 1 240px; }
+.step-body { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 0; border-top: 1px solid var(--line); }
+.step-img { background: #fff; border-right: 1px solid var(--line); display: flex; align-items: center; }
+.step-img img { display: block; width: 100%; height: auto; }
+.step-text { padding: 16px 18px; display: grid; gap: 14px; align-content: start; min-width: 0; }
+.need { display: grid; gap: 6px; }
+.need .label { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font-family: var(--font-mono); font-size: 0.8rem; background: var(--chip-bg); border-radius: 4px; padding: 3px 8px; white-space: nowrap; }
+.chip b { color: var(--accent); font-weight: 500; margin-right: 4px; }
+ol.do { margin: 0; padding-left: 1.3em; display: grid; gap: 7px; }
+ol.do li::marker { font-family: var(--font-mono); color: var(--muted); }
+.tip { background: var(--note-bg); border: 1px solid var(--note-line); border-radius: 4px; padding: 9px 12px; font-size: 0.9em; }
+.tip strong { color: var(--accent); }
+
+table.pins { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+table.pins th, table.pins td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+table.pins th { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.scroll { overflow-x: auto; }
+pre { background: var(--chip-bg); border-radius: 4px; padding: 10px 12px; overflow-x: auto; margin: 0; font-family: var(--font-mono); font-size: 0.85rem; }
+
+footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--line); padding-top: 14px; display: grid; gap: 4px; }
+
+@media (max-width: 720px) {
+  .step-body { grid-template-columns: 1fr; }
+  .step-img { border-right: 0; border-bottom: 1px solid var(--line); }
+}
+@media print {
+  :root { --bg: #fff; --surface: #fff; --fg: #111; --muted: #555; --line: #ccc; --accent: #d4500c; --note-bg: #fff4ec; --chip-bg: #f0f1f2; color-scheme: light; }
+  body { padding: 0; font-size: 11pt; }
+  .wrap { gap: 22px; max-width: none; }
+  nav.toc a { break-inside: avoid; }
+  section { break-before: page; }
+  .top + section, .no-break { break-before: auto; }
+  .step { break-inside: avoid; }
+  body { font-size: 9.5pt; line-height: 1.45; }
+  .step-body { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
+  .step-img img { max-height: 255px; width: auto; max-width: 100%; margin: 0 auto; }
+  .step-head { padding: 10px 14px 6px; }
+  .step-num { font-size: 1.8rem; }
+  .step-text { padding: 10px 14px; gap: 9px; }
+  ol.do { gap: 3px; }
+  .tip { padding: 6px 10px; }
+  .chip { font-size: 0.75rem; padding: 2px 6px; }
+  section { gap: 14px; }
+  .hero img { max-height: 520px; width: auto; margin: 0 auto; }
+  a { color: inherit; text-decoration: none; }
+}
+@page { size: letter; margin: 12mm; }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="top">
+  <div class="eyebrow"><span><b>BELT BEAST</b></span><span>IdeaFormer IR3 V2</span><span>Build guide v0.3 (review draft)</span><span>CC BY-NC-SA 4.0</span></div>
+  <h1>Belt Beast Toolhead Build Guide</h1>
+  <p class="lede">The Belt Beast toolhead for the IR3 V2 belt printer. By Marcus Doughten and Native Research.</p>
+  <div class="hero"><img src="images/t12_toolhead_done.png" alt="The finished Belt Beast toolhead." style="max-height:620px;width:auto;max-width:100%;margin:0 auto"></div>
+  <p class="draft"><strong>Review draft.</strong> Some details are still being finalized. If anything is unclear or wrong, send fixes to the authors.</p>
+</header>
+
+<nav class="toc" aria-label="Contents">
+  <a href="#before"><span class="n">Start</span><span class="t">Before you start</span><span class="s">Print, buy, tools</span></a>
+  <a href="#toolhead"><span class="n">Steps 1-6</span><span class="t">Build the new toolhead</span><span class="s">On the bench, printer still works</span></a>
+  <a href="#teardown"><span class="n">Steps 7-16</span><span class="t">Remove the stock toolhead</span><span class="s">Block and belts stay put</span></a>
+  <a href="#install"><span class="n">Steps 17-21</span><span class="t">Install</span><span class="s">Block, PCB, cover, cutter clip</span></a>
+  <a href="#klipper"><span class="n">Software</span><span class="t">Klipper</span><span class="s">ALPS, autopa, bed mesh</span></a>
+</nav>
+
+<section id="before" class="no-break">
+  <div class="sec-head"><span class="kicker">Start here</span><h2>Before you start</h2></div>
+  <div class="cols">
+    <div class="panel">
+      <h3>Print</h3>
+      <p>Parts are in <code>Print/</code> as 3MF and <code>STEP/</code> as STEP.</p>
+      <ul class="plain">
+        <li>Everything in the <b>Toolhead</b> folder.</li>
+        <li>Print the carriage, CPAP duct and LGX bracket in a heat-resistant material, since they sit next to the hotend.</li>
+        <li>Front cover v8 is a 2-color project: body is filament 1, text is filament 2.</li>
+        <li>If your slicer complains about <code>Carriage.3mf</code>, slice <code>Carriage.step</code>.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>Buy</h3>
+      <p>The full list, with every screw length, is in <code>BOM.txt</code>. The main parts:</p>
+      <ul class="plain">
+        <li>Mellow Goliath air-cooled hotend</li>
+        <li><a href="https://www.ideaformer-3d.com/products/ideaformer-5pcs-ir3-v2-hardened-steel-nozzles-ir3-v2-3d-printer-hardened-steel-extruder-hotend-nozzle-kit-the-sizes-0-4-0-6-0-8mm-support-filament-tpu-pla-petg-abs">IdeaFormer IR3 V2 nozzle</a> (M6, long cone)</li>
+        <li>Bondtech LGX Lite V2</li>
+        <li>Mellow filament cutter (5 mm plate)</li>
+        <li>Mellow Fly ALPS (optional)</li>
+        <li>25 x 25 x 10 mm hotend fan</li>
+        <li>1 CPAP blower kit and hose, for part cooling</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>Tools</h3>
+      <ul class="plain">
+        <li>Hex keys: 1.5 mm, 2 mm and 2.5 mm (M2.5 countersunk, M2.5 and M3 cap screws)</li>
+        <li>Soldering iron with a heat-set insert tip</li>
+        <li>Small driver to match your M2 switch screws</li>
+        <li>Flush cutters and zip ties</li>
+        <li>Calipers (to check fits)</li>
+      </ul>
+    </div>
+  </div>
+  <div class="legend"><span><span class="swatch new"></span>Orange or full color: parts you add in that step</span><span><span class="swatch old"></span>Grey: parts already built</span></div>
+</section>
+
+<section id="toolhead">
+  <div class="sec-head"><span class="kicker">Steps 1-6</span><h2>Build the new toolhead</h2><p>Everything here is done on the bench, so your printer keeps working until the swap.</p></div>
+
+  <article class="step" id="step-1">
+    <div class="step-head"><span class="step-num">01</span><h3>Heat-set inserts</h3></div>
+    <div class="face-views">
+      <figure><img src="images/t01a_inserts_front.png" alt="Front face of the carriage, looking straight into the holes: 2 M3 inserts at the top for the stock block, 4 M3 for the mount plate, and 1 M3 in the middle for the front cover."><figcaption><b>Front face.</b> 7x M3: 2 at the top for the stock block, 4 for the mount plate, 1 in the middle for the front cover.</figcaption></figure>
+      <figure><img src="images/t01d_inserts_right.png" alt="Right side of the carriage, looking straight into the fan pocket: 4 M2.5 inserts in the pocket floor."><figcaption><b>Right side (fan pocket).</b> 4x M2.5 for the hotend fan.</figcaption></figure>
+      <figure><img src="images/t01b_inserts_back.png" alt="Back face of the carriage, looking straight into the holes: 4 M3 inserts for the CPAP duct."><figcaption><b>Back face.</b> 4x M3 for the CPAP duct: 2 in the wings, 2 underneath.</figcaption></figure>
+      <figure><img src="images/t01c_inserts_top.png" alt="Top face of the carriage, looking straight into the holes: 4 M2.5 inserts for the LGX bracket."><figcaption><b>Top face.</b> 4x M2.5 for the LGX bracket.</figcaption></figure>
+    </div>
+    <div class="step-text step-text-wide">
+      <div class="need"><span class="label">You need</span><div class="chips"><span class="chip"><b>11x</b>M3 insert</span><span class="chip"><b>8x</b>M2.5 insert</span><span class="chip">Carriage</span></div></div>
+      <ol class="do">
+        <li>Front face: 7 M3 inserts (2 for the stock carriage block, 4 for the mount plate, 1 in the middle for the front cover).</li>
+        <li>Right side: 4 M2.5 inserts in the floor of the fan pocket.</li>
+        <li>Back face: 4 M3 inserts for the CPAP duct.</li>
+        <li>Top face: 4 M2.5 inserts for the LGX bracket.</li>
+        <li>Press each one in straight, square to the face, until it sits flush.</li>
+      </ol>
+      <p class="tip"><strong>Tip.</strong> Do all the inserts now. Most of them are hard to reach once the hotend and duct are on.</p>
+    </div>
+  </article>
+
+  <article class="step" id="step-2">
+    <div class="step-head"><span class="step-num">02</span><h3>Hotend and filament cutter</h3></div>
+    <div class="step-body">
+      <div class="step-img"><img src="images/t02_hotend_cutter.png" alt="Back view: Goliath hotend under the carriage, Mellow cutter on top, four M2.5 screws through both."></div>
+      <div class="step-text">
+        <div class="need"><span class="label">You need</span><div class="chips"><span class="chip">Goliath hotend</span><span class="chip">IR3 V2 nozzle</span><span class="chip">Mellow cutter</span><span class="chip">ALPS wafer (optional)</span><span class="chip"><b>4x</b>M2.5 x 16 SHCS</span></div></div>
+        <ol class="do">
+          <li>Set the Mellow cutter on top of the carriage, flipped so its lever points left.</li>
+          <li>If you're fitting the ALPS, its 3 mm load cell wafer goes between the top of the hotend heatsink and the carriage.</li>
+          <li>Hold the Goliath under the carriage and run the 4 M2.5 x 16 screws down through the cutter and carriage into the Goliath's top disk.</li>
+        </ol>
+        <p class="tip"><strong>Use the long nozzle.</strong> Use the IdeaFormer IR3 V2 nozzle: M6, 7 mm thread, 15 mm long. A standard V6 nozzle is shorter, which puts the heater block and duct too close to the belt.</p>
+        <p class="tip"><strong>No ALPS?</strong> Just leave the wafer out. Nothing else changes in the build, G-code or print.</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="step" id="step-3">
+    <div class="step-head"><span class="step-num">03</span><h3>Hotend fan</h3></div>
+    <div class="step-body">
+      <div class="step-img mixed"><img class="full" src="images/t03_fan.png" alt="Side view: 25 mm fan in the side pocket of the carriage."><figure><img src="images/t03b_fan_trimmed.jpg" alt="The 25 mm fan on the bench with its corner bosses trimmed down."><figcaption>Corners trimmed</figcaption></figure><figure><img src="images/t03c_fan_fitted.jpg" alt="The fan screwed into the carriage pocket."><figcaption>Fan fitted</figcaption></figure></div>
+      <div class="step-text">
+        <div class="need"><span class="label">You need</span><div class="chips"><span class="chip">25 x 25 x 10 fan</span><span class="chip"><b>4x</b>M2.5 x 12 SHCS</span><span class="chip">Flush cutters or a hobby knife</span></div></div>
+        <ol class="do">
+          <li>Trim the 4 corners of the fan frame on its outside face, about 2.5 mm down (the height of an M2.5 screw head). Cut across each corner boss only, not the round wall around the blades.</li>
+          <li>Put the fan in the pocket on the right side of the carriage, trimmed face out, blowing through the wall onto the Goliath's fins.</li>
+          <li>Screw it in from outside: the 4 screws go through the fan's corner holes into the M2.5 inserts from step 1. The heads should sit flush with or below the side of the carriage.</li>
+          <li>Run the fan wire through the groove in the fan-side wall.</li>
+        </ol>
+        <p class="tip"><strong>Why trim?</strong> The fan sits flush with the side of the carriage, so untrimmed screw heads stick out about 2.5 mm and hit the end block at the end of X travel.</p>
+        <p class="tip"><strong>New fan size.</strong> This is a 25 mm fan, smaller than the stock IR3 hotend fan. The stock fan is not reused.</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="step" id="step-4">
+    <div class="step-head"><span class="step-num">04</span><h3>Extruder on the LGX bracket</h3></div>
+    <div class="step-body">
+      <div class="step-img"><img src="images/t04_lgx_bracket.png" alt="LGX Lite V2 bolted to the LGX bracket, with the filament sensor fitted, off the carriage."></div>
+      <div class="step-text">
+        <div class="need"><span class="label">You need</span><div class="chips"><span class="chip">LGX bracket</span><span class="chip">LGX Lite V2</span><span class="chip">D2F switch</span><span class="chip">6 mm steel ball</span><span class="chip"><b>2x</b>M2 x 10</span><span class="chip"><b>4x</b>M2.5 x 10 SHCS</span><span class="chip">ALPS board</span></div></div>
+        <ol class="do">
+          <li>Drop the 6 mm steel ball into its seat in the bracket.</li>
+          <li>Mount the D2F switch flat, with its 2 M2 x 10 screws running parallel to the filament path.</li>
+          <li>Seat the LGX on the bracket and fix it with 4 M2.5 x 10 screws through the bracket wall into the LGX.</li>
+          <li>Fit the ALPS board offset to the left, so its USB-C port clears the extruder.</li>
+        </ol>
+        <p class="tip"><strong>Order matters.</strong> Bolt the extruder to the bracket first, on the bench. The bracket goes on the carriage in the next step.</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="step" id="step-5">
+    <div class="step-head"><span class="step-num">05</span><h3>Extruder assembly on the carriage</h3></div>
+    <div class="step-body">
+      <div class="step-img"><img src="images/t05_lgx.png" alt="The bracket and LGX assembly bolted onto the carriage."></div>
+      <div class="step-text">
+        <div class="need"><span class="label">You need</span><div class="chips"><span class="chip">Extruder assembly from step 4</span><span class="chip"><b>4x</b>M2.5 x 10 SHCS</span></div></div>
+        <ol class="do">
+          <li>Set the bracket and LGX assembly on the carriage.</li>
+          <li>Bolt it down with 4 M2.5 x 10 screws into the inserts from step 1.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+
+  <article class="step" id="step-6">
+    <div class="step-head"><span class="step-num">06</span><h3>CPAP part-cooling duct</h3></div>
+    <div class="step-body">
+      <div class="step-img mixed"><figure><img src="images/t06_cpap_duct.png" alt="Back view: CPAP duct wrapped around the hotend." style="aspect-ratio:0.85;object-fit:cover"><figcaption>New duct in orange</figcaption></figure><figure><img src="images/t06b_duct_photo.jpg" alt="Photo of the printed duct fitted around the hotend."><figcaption>On a real build</figcaption></figure></div>
+      <div class="step-text">
+        <div class="need"><span class="label">You need</span><div class="chips"><span class="chip">CPAP duct</span><span class="chip"><b>4x</b>M3 x 10 SHCS</span></div></div>
+        <ol class="do">
+          <li>Slide the duct up around the hotend.</li>
+          <li>Screw it on with 4 M3 x 10 screws: 2 through the wings and 2 underneath, into the CPAP inserts.</li>
+        </ol>
+        <p class="tip"><strong>Check.</strong> The duct walls are about 1.2 mm thick. Snug the screws, don't crank them.</p>
+      </div>
+    </div>
+  </article>
+
+</section>
+<section id="teardown">
+  <div class="sec-head"><span class="kicker">Steps 7-16</span><h2>Remove the stock toolhead</h2><p>Do this once the new toolhead is built. The stock carriage block and its mount plate stay on the printer, and the belts are not touched.</p></div>
+
+  <article class="step" id="step-7">
+    <div class="step-head"><span class="step-num">07</span><h3>Unload the filament</h3></div>
+    <div class="step-body text-only">
+      <div class="step-text">
+        <ol class="do">
+          <li>Heat the hotend and unload the filament, so nothing is left in the extruder or the hotend.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+
+  <article class="step" id="step-8">
+    <div class="step-head"><span class="step-num">08</span><h3>Power off and unplug</h3></div>
+    <div class="step-body text-only">
+      <div class="step-text">
+        <ol class="do">
+          <li>Turn the printer off and unplug it from the wall.</li>
+          <li>Let the hotend cool before you touch it.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+
+  <article class="step" id="step-9">
+    <div class="step-head"><span class="step-num">09</span><h3>Center screw on the cover</h3></div>
+    <div class="step-body">
+      <div class="step-img photo"><img src="images/td09_cover_screw.jpg" alt="The stock cover from the front, with the center screw circled."></div>
+      <div class="step-text">
+        <div class="need"><span class="label">You need</span><div class="chips"><span class="chip">1.5 mm hex key</span></div></div>
+        <ol class="do">
+          <li>Remove the center screw on the front of the stock cover.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+
+  <article class="step" id="step-10">
+    <div class="step-head"><span class="step-num">10</span><h3>4 screws at the bottom of the back side</h3></div>
+    <div class="step-body">
+      <div class="step-img photo"><img src="images/td10_back_screws.jpg" alt="The back side of the stock toolhead, with the 4 bottom screws circled."></div>
+      <div class="step-text">
+        <div class="need"><span class="label">You need</span><div class="chips"><span class="chip">1.5 mm hex key</span></div></div>
+        <ol class="do">
+          <li>Remove the 4 screws on the back side, at the bottom.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+
+  <article class="step" id="step-11">
+    <div class="step-head"><span class="step-num">11</span><h3>Slide the cover off</h3></div>
+    <div class="step-body">
+      <div class="step-img photo"><img src="images/td11_fan_plugs.jpg" alt="The stock cover sliding off, with the 2 part-cooling fan plugs circled on the PCB."></div>
+      <div class="step-text">
+        <ol class="do">
+          <li>Slide the cover off slowly. Both part-cooling fans are still wired to the board.</li>
+          <li>Unplug both part-cooling fans.</li>
+        </ol>
+        <p class="tip"><strong>Go slowly.</strong> The fan wires are short. Pulling the cover away fast can tear them out of their plugs.</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="step" id="step-12">
+    <div class="step-head"><span class="step-num">12</span><h3>Unplug the toolhead wiring</h3></div>
+    <div class="step-body">
+      <div class="step-img photo"><img src="images/td12_plugs.jpg" alt="The 4 plug sockets along the bottom of the stock PCB, labelled left to right: extruder, hotend fan, thermistor, heater."></div>
+      <div class="step-text">
+        <ol class="do">
+          <li>Unplug the 4 plugs along the bottom edge of the toolhead PCB. From left to right they are the extruder, hotend fan, thermistor and heater.</li>
+        </ol>
+        <p class="tip"><strong>Remember the order.</strong> The new hotend fan, extruder, thermistor and heater plug back into the same sockets in step 18.</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="step" id="step-13">
+    <div class="step-head"><span class="step-num">13</span><h3>Hotend screws</h3></div>
+    <div class="step-body">
+      <div class="step-img photo photo-pair"><img src="images/td13a_coupler_screws.jpg" alt="Side view: the 2 top screws beside the PTFE coupler, circled."><img src="images/td13b_tip_screws.jpg" alt="Under the heatsink: the 2 screws near the nozzle tip, circled."></div>
+      <div class="step-text">
+        <div class="need"><span class="label">You need</span><div class="chips"><span class="chip">2 mm hex key</span></div></div>
+        <ol class="do">
+          <li>Remove the 2 top screws on the sides of the PTFE coupler.</li>
+          <li>Remove the 2 screws near the tip of the nozzle.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+
+  <article class="step" id="step-14">
+    <div class="step-head"><span class="step-num">14</span><h3>Hotend fan and the parts under the mount plate</h3></div>
+    <div class="step-body">
+      <div class="step-img photo"><img src="images/td14_hotend_fan.jpg" alt="The stock hotend fan on the front of the toolhead, below the PCB."></div>
+      <div class="step-text">
+        <ol class="do">
+          <li>Remove the screws through the hotend fan, and take the fan off.</li>
+          <li>Remove both parts under the mount plate.</li>
+        </ol>
+        <p class="tip"><strong>Not reused.</strong> Belt Beast uses a smaller 25 mm hotend fan, so the stock fan can be set aside.</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="step" id="step-15">
+    <div class="step-head"><span class="step-num">15</span><h3>Free the toolhead PCB</h3></div>
+    <div class="step-body">
+      <div class="step-img photo"><img src="images/td15_pcb_screws.jpg" alt="The stock toolhead PCB with its 3 screws and the brass standoff circled."></div>
+      <div class="step-text">
+        <div class="need"><span class="label">You need</span><div class="chips"><span class="chip">1.5 mm hex key</span></div></div>
+        <ol class="do">
+          <li>Remove the 3 screws and the brass standoff from the PCB.</li>
+          <li>Keep the PCB. It goes back on the new toolhead.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+
+  <article class="step" id="step-16">
+    <div class="step-head"><span class="step-num">16</span><h3>Release the old toolhead</h3></div>
+    <div class="step-body">
+      <div class="step-img photo"><img src="images/td16_block_screws.jpg" alt="The stock carriage block with the PCB swung aside and the 2 center M3 screws circled."></div>
+      <div class="step-text">
+        <div class="need"><span class="label">You need</span><div class="chips"><span class="chip">2.5 mm hex key</span></div></div>
+        <ol class="do">
+          <li>Remove the 2 M3 screws in the center of the stock carriage block. The old toolhead comes off.</li>
+          <li>The carriage block and its 1.5 mm mount plate stay on the X rods. Don't take them off and don't touch the belts.</li>
+        </ol>
+        <p class="tip"><strong>That's all.</strong> No more teardown is needed. The new toolhead bolts straight onto the block.</p>
+      </div>
+    </div>
+  </article>
+
+</section>
+<section id="install">
+  <div class="sec-head"><span class="kicker">Steps 17-21</span><h2>Install the new toolhead</h2><p>Bolt the new toolhead to the stock carriage block, then refit the stock PCB and add the cover and cutter clip.</p></div>
+
+  <article class="step" id="step-17">
+    <div class="step-head"><span class="step-num">17</span><h3>Bolt the new toolhead to the carriage block</h3></div>
+    <div class="step-body">
+      <div class="step-img"><img src="images/t08_stock_block.png" alt="Front view: the new carriage bolted to the stock carriage block and its 1.5 mm mount plate."></div>
+      <div class="step-text">
+        <div class="need"><span class="label">You need</span><div class="chips"><span class="chip"><b>2x</b>M3 x 20 SHCS</span><span class="chip"><b>4x</b>M3 x 8 SHCS</span></div></div>
+        <ol class="do">
+          <li>Hold the new toolhead against the stock carriage block, which is still on the X rods.</li>
+          <li>Run the 2 M3 x 20 screws through the center of the block into the 2 inserts at the top of the carriage's front face.</li>
+          <li>Then fix the mount plate with the 4 M3 x 8 screws into the 4 front inserts.</li>
+        </ol>
+        <p class="tip"><strong>Length matters.</strong> M3 x 25 bottoms out. Use M3 x 20.</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="step" id="step-18">
+    <div class="step-head"><span class="step-num">18</span><h3>Toolhead PCB</h3></div>
+    <div class="step-body">
+      <div class="step-img"><img src="images/t09_pcb.png" alt="Straight-on view: the stock toolhead PCB on brass standoffs."></div>
+      <div class="step-text">
+        <div class="need"><span class="label">You need</span><div class="chips"><span class="chip">Stock toolhead PCB</span><span class="chip"><b>4x</b>M3 x 5 brass standoff</span><span class="chip"><b>1x</b>M3 x 12 standoff + 1 mm washer</span></div></div>
+        <ol class="do">
+          <li>Take the stock PCB you removed in the teardown. Fit the 4 short standoffs under the board's 4 holes.</li>
+          <li>Mount the board, with the plugs at the bottom.</li>
+          <li>At the center hole (C), use the M3 x 12 standoff with a 1 mm washer. The front cover screws into it.</li>
+          <li>Plug in the 4 plugs along the bottom edge, left to right: extruder, hotend fan, thermistor, heater (same as step 12).</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+
+  <article class="step" id="step-19">
+    <div class="step-head"><span class="step-num">19</span><h3>Front cover</h3></div>
+    <div class="step-body">
+      <div class="step-img"><img src="images/t10_cover.png" alt="The Belt Beast front cover fitted over the PCB."></div>
+      <div class="step-text">
+        <div class="need"><span class="label">You need</span><div class="chips"><span class="chip">Front cover v8</span><span class="chip"><b>3x</b>M2.5 x 25 countersunk</span><span class="chip"><b>1x</b>M3 x 10 SHCS</span><span class="chip">Zip tie</span></div></div>
+        <ol class="do">
+          <li>Route the wires through the cover's chute, and hold the bundle with a zip tie through the band.</li>
+          <li>Fit the cover: 3 countersunk screws into the posts at A and B and the standoff at C, then the M3 x 10 down the chin tube into the carriage's middle insert.</li>
+        </ol>
+        <p class="tip"><strong>Make it yours.</strong> Front cover v8 plain has no text, so you can add your own design.</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="step" id="step-20">
+    <div class="step-head"><span class="step-num">20</span><h3>Cutter clip on the end block</h3></div>
+    <div class="step-body">
+      <div class="step-img"><img src="images/t11_cutter_clip.png" alt="The orange cutter clip on the left end block of the gantry."></div>
+      <div class="step-text">
+        <div class="need"><span class="label">You need</span><div class="chips"><span class="chip">Left cutter clip</span><span class="chip">Zip tie</span></div></div>
+        <ol class="do">
+          <li>Clip the ramp onto the left end block.</li>
+          <li>Run a zip tie through both front ears and around the end block, then pull it tight.</li>
+          <li>To cut, the toolhead runs to the left and the cutter lever hits this ramp.</li>
+        </ol>
+        <p class="tip"><strong>Klipper.</strong> Cap the bed mesh at X225 so probing stays out of the cutter zone (see Klipper below).</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="step" id="step-21">
+    <div class="step-head"><span class="step-num">21</span><h3>Connect and check</h3></div>
+    <div class="step-body">
+      <div class="step-img"><img src="images/t12_toolhead_done.png" alt="The finished Belt Beast toolhead."></div>
+      <div class="step-text">
+        <ol class="do">
+          <li>Connect the part-cooling hose to the duct's port. Setting up the blower and hose is in the cooling guide, steps 10-13.</li>
+          <li>Move the toolhead by hand from end to end. Nothing should touch the end blocks except the cutter lever at the left end.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+
+</section>
+
+<section id="klipper">
+  <div class="sec-head"><span class="kicker">Software</span><h2>Klipper</h2><p>The full setup is in <code>Klipper/README.md</code>. Here's the short version.</p></div>
+  <div class="cols">
+    <div class="panel">
+      <h3>Bed mesh</h3>
+      <p>Cap the mesh at X225 so probing stays out of the cutter zone.</p>
+      <pre>[bed_mesh]
+mesh_min: 0,3
+mesh_max: 225,3</pre>
+    </div>
+    <div class="panel">
+      <h3>CPAP part cooling</h3>
+      <p>No change needed. The part blower runs from the stock <code>[fan]</code> output through its adapter board.</p>
+    </div>
+    <div class="panel">
+      <h3>ALPS + autopa</h3>
+      <ol class="do">
+        <li>Flash the ALPS with Klipper firmware and connect it by USB.</li>
+        <li>You need a Klipper version with load cell support, and autopa by G0BL1N.</li>
+        <li>Copy <code>alps.cfg</code>, set your ALPS serial, tare it, and add <code>[include alps.cfg]</code>.</li>
+        <li>Run <code>AUTOPA_FILAMENT</code> and pick your filament.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+<footer>
+  <span>Belt Beast by Marcus Doughten and Native Research. Carriage and CPAP duct remixed from the Voron Lich King Toolhead by sanakess.</span>
+  <span>Models and docs: CC BY-NC-SA 4.0. Klipper configs: GPL-3.0. Full credits in CREDITS.md.</span>
+</footer>
+
+</div>
+
+</body>
+</html>

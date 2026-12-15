@@ -1,0 +1,32 @@
+Section,Item,Qty,Type,Spec / notes,Source file or link
+BELT BEAST TOOLHEAD,Carriage (combined),1,Print,Current V7 carriage. The 3MF is one single solid in print orientation (the STEP is 5 bodies; slicers join them),Print/Toolhead/Carriage.3mf ; STEP/Toolhead/Carriage.step
+BELT BEAST TOOLHEAD,CPAP part-cooling duct,1,Print,V7 CPAP duct with inlet tilted 16 deg to clear the D2F filament switch,Print/Toolhead/CPAP duct.3mf ; STEP/Toolhead/CPAP duct.step
+BELT BEAST TOOLHEAD,LGX bracket with filament sensor housing,1,Print,Includes D2F switch pocket and ball seat,Print/Toolhead/LGX bracket.3mf ; STEP/Toolhead/LGX bracket.step
+BELT BEAST TOOLHEAD,Mount plate 1.5 mm (stock IR3),1,Reuse,Stock plate on the stock carriage block; sits between carriage and block,
+BELT BEAST TOOLHEAD,Goliath hotend (air cooled),1,Buy,Mellow Goliath air-cooled with hex + straight cone nozzle (8 mm) as modelled,Model in CAD/Belt Beast assembly.FCStd
+BELT BEAST TOOLHEAD,IR3 V2 nozzle (long cone),1,Buy,"IdeaFormer IR3 V2 hardened steel nozzle, 0.4 / 0.6 / 0.8 mm. M6, 7 mm thread, 15 mm long, long cone straight off the hex (no step). A standard V6 nozzle is too short: it puts the heater block and duct too close to the belt",https://www.ideaformer-3d.com/products/ideaformer-5pcs-ir3-v2-hardened-steel-nozzles-ir3-v2-3d-printer-hardened-steel-extruder-hotend-nozzle-kit-the-sizes-0-4-0-6-0-8mm-support-filament-tpu-pla-petg-abs
+BELT BEAST TOOLHEAD,Bondtech LGX Lite V2 extruder,1,Buy,,Model in CAD/Belt Beast assembly.FCStd
+BELT BEAST TOOLHEAD,Mellow filament cutter,1,Buy,5 mm plate (mounted flipped),Model in CAD/Belt Beast assembly.FCStd
+BELT BEAST TOOLHEAD,D2F micro switch (filament sensor),1,Buy,Mounted horizontal with 2x M2 screws parallel to filament,
+BELT BEAST TOOLHEAD,Steel ball 6 mm (filament sensor),1,Buy,"6 mm steel ball, same as the CN3D MMX gate sensors (spare from the MMX kit). The seat fits 6 mm; 1/4 inch (6.35 mm) is the only other size that would work",
+BELT BEAST TOOLHEAD,M2 x 10 screw - D2F switch,2,Buy,2.7 mm bracket wall + 5.8 mm switch + ~1.5 mm into the Ø1.6 pilot (M2x12 bottoms out),
+BELT BEAST TOOLHEAD,Mellow Fly ALPS load cell,1,Buy,"Optional, for autopa pressure advance. The ALPS PCB mounts offset to the left so its USB-C port clears the extruder (modelled as placeholders)",
+BELT BEAST TOOLHEAD,CPAP blower for part cooling,1,Buy,WS7040-class CPAP fan + controller (separate from motor cooling),
+BELT BEAST TOOLHEAD,M3 heat-set insert (nutsert),11,Buy,Carriage: 4 mount plate + 2 stock block (x 11.2/26.2) + 4 CPAP (2 wings + 2 bottom) + 1 front face middle (front cover),
+BELT BEAST TOOLHEAD,M2.5 heat-set insert (nutsert),8,Buy,Carriage: 4 top (LGX bracket) + 4 fan pocket floor (hotend fan),
+BELT BEAST TOOLHEAD,M2.5 x 10 SHCS - LGX bracket to carriage,4,Buy,6 mm bracket wall + 4 mm into the carriage insert,
+BELT BEAST TOOLHEAD,M2.5 x 10 SHCS - LGX Lite to bracket,4,Buy,5 mm bracket wall into the LGX,
+BELT BEAST TOOLHEAD,M2.5 x 16 SHCS - hotend,4,Buy,From the top of the Mellow cutter / through cutter (5 mm) + carriage (3.7 mm) into the Goliath top disk (tapped / 3.4 mm) / tip ends ~0.9 mm below the disk in the fin gap,
+BELT BEAST TOOLHEAD,M3 x 10 SHCS - CPAP duct to carriage,4,Buy,Head on the CPAP seat (4.7 mm grip) into carriage inserts / 2 bottom + 2 wings,
+BELT BEAST TOOLHEAD,Hotend fan 25x25x10.4 mm,1,Buy,Sits in the +x carriage pocket blowing through the wall onto the Goliath (not the stock IR3 fan size; stock fan not reused) / trim the 4 outside corner bosses ~2.5 mm so the screw heads sit flush,
+BELT BEAST TOOLHEAD,M2.5 x 12 SHCS - fan,4,Buy,Heads on the fan's outside face / through the fan corner holes into the 4 fan-pocket inserts,
+BELT BEAST TOOLHEAD,M3 x 8 SHCS - mount plate to carriage,4,Buy,1.5 mm mount plate into the 4 front-plate inserts,
+BELT BEAST TOOLHEAD,M3 x 20 SHCS - stock carriage block to carriage,2,Buy,Head on the far face of the stock block / 10 mm block into the inserts at x 11.2/26.2 (M3x25 would bottom out),
+BELT BEAST TOOLHEAD,Front cover v8 (2-color BELT BEAST inlay),1,Print,"Orca project: Body = filament 1, Text = filament 2. Use the plain version for 1 color",Print/Toolhead/Front cover v8.3mf ; STEP/Toolhead/Front cover v8.step
+BELT BEAST TOOLHEAD,Front cover v8 plain (no text),(alt),Print,Single-color alternative,Print/Toolhead/Front cover v8 plain.3mf ; STEP/Toolhead/Front cover v8 plain.step
+BELT BEAST TOOLHEAD,M2.5 x 25 countersunk screw - front cover,3,Buy,,
+BELT BEAST TOOLHEAD,M3 x 10 SHCS - front cover to carriage,1,Buy,Down the tube in the cover chin / 3 mm pad + 7 mm into the front-face middle insert,
+BELT BEAST TOOLHEAD,M3 x 5 brass hex standoff - toolhead PCB,4,Buy,Under the stock toolhead board,
+BELT BEAST TOOLHEAD,M3 x 12 brass hex standoff + 1 mm washer,1,Buy,Cover mount at PCB hole C,
+BELT BEAST TOOLHEAD,Left cutter clip (cutter ramp),1,Print,Clips on the left end block; the Mellow cutter lever hits it to cut,Print/Toolhead/Left cutter clip.3mf ; STEP/Toolhead/Left cutter clip.step
+BELT BEAST TOOLHEAD,Zip tie - cutter clip,1,Buy,Through the 2 front ears around the left end block,

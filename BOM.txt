@@ -1,0 +1,99 @@
+BELT BEAST - BILL OF MATERIALS
+==============================
+By Marcus Doughten and Native Research. CC BY-NC-SA 4.0.
+Print = 3D printed part (file shown). Buy = purchased part.
+
+
+BELT BEAST TOOLHEAD
+-------------------
+  [Print    ]         1 x  Carriage (combined)
+                           Current V7 carriage. The 3MF is one single solid in print orientation
+                           (the STEP is 5 bodies; slicers join them)
+                           File: Print/Toolhead/Carriage.3mf ; STEP/Toolhead/Carriage.step
+  [Print    ]         1 x  CPAP part-cooling duct
+                           V7 CPAP duct, inlet tilted 16 deg (clears the D2F switch)
+                           File: Print/Toolhead/CPAP duct.3mf ; STEP/Toolhead/CPAP duct.step
+  [Print    ]         1 x  LGX bracket with filament sensor housing
+                           Includes D2F switch pocket and ball seat
+                           File: Print/Toolhead/LGX bracket.3mf ; STEP/Toolhead/LGX bracket.step
+  [Reuse    ]         1 x  Mount plate 1.5 mm (stock IR3)
+                           Sits between carriage and stock carriage block
+                           Stock plate on the stock carriage block
+  [Buy      ]         1 x  Goliath hotend (air cooled)
+                           Mellow Goliath air-cooled with hex + straight cone nozzle (8 mm) as modelled
+                           File: Model in CAD/Belt Beast assembly.FCStd
+  [Buy      ]         1 x  IR3 V2 nozzle (long cone)
+                           IdeaFormer IR3 V2 hardened steel nozzle, 0.4 / 0.6 / 0.8 mm. M6, 7 mm
+                           thread, 15 mm long, long cone straight off the hex (no step). A standard
+                           V6 nozzle is too short: it puts the heater block and duct too close to
+                           the belt
+                           File: https://www.ideaformer-3d.com/products/ideaformer-5pcs-ir3-v2-hardened-steel-nozzles-ir3-v2-3d-printer-hardened-steel-extruder-hotend-nozzle-kit-the-sizes-0-4-0-6-0-8mm-support-filament-tpu-pla-petg-abs
+  [Buy      ]         1 x  Bondtech LGX Lite V2 extruder
+                           File: Model in CAD/Belt Beast assembly.FCStd
+  [Buy      ]         1 x  Mellow filament cutter
+                           5 mm plate (mounted flipped)
+                           File: Model in CAD/Belt Beast assembly.FCStd
+  [Buy      ]         1 x  D2F micro switch (filament sensor)
+                           Mounted horizontal with 2x M2 screws parallel to filament
+  [Buy      ]         1 x  Steel ball 6 mm (filament sensor)
+                           6 mm steel ball, same as the CN3D MMX gate sensors (spare from the MMX kit). The
+                           seat fits 6 mm; 1/4 inch (6.35 mm) is the only other size that would work
+  [Buy      ]         2 x  M2 x 10 screw - D2F switch
+                           2.7 mm bracket wall + 5.8 mm switch + ~1.5 mm into the Ø1.6 pilot (M2x12 bottoms
+                           out)
+  [Buy      ]         1 x  Mellow Fly ALPS load cell
+                           Optional, for autopa pressure advance. The ALPS PCB mounts offset to the left so
+                           its USB-C port clears the extruder (modelled as placeholders)
+  [Buy      ]         1 x  CPAP blower for part cooling
+                           WS7040-class CPAP fan + controller (separate from motor cooling)
+  [Buy      ]        11 x  M3 heat-set insert (nutsert)
+                           Carriage: 4 mount plate + 2 stock block (x 11.2/26.2) + 4 CPAP (2 wings + 2
+                           bottom) + 1 front face middle (front cover)
+  [Buy      ]         8 x  M2.5 heat-set insert (nutsert)
+                           Carriage: 4 top (LGX bracket) + 4 fan pocket floor (hotend fan)
+  [Buy      ]         4 x  M2.5 x 10 SHCS - LGX bracket to carriage
+                           6 mm bracket wall + 4 mm into the carriage insert
+  [Buy      ]         4 x  M2.5 x 10 SHCS - LGX Lite to bracket
+                           5 mm bracket wall into the LGX
+  [Buy      ]         4 x  M2.5 x 16 SHCS - hotend
+                           From the top of the Mellow cutter / through cutter (5 mm) + carriage (3.7 mm)
+                           into the Goliath top disk (tapped / 3.4 mm) / tip ends ~0.9 mm below the disk in
+                           the fin gap
+  [Buy      ]         4 x  M3 x 10 SHCS - CPAP duct to carriage
+                           Head on the CPAP seat (4.7 mm grip) into carriage inserts / 2 bottom + 2 wings
+  [Buy      ]         1 x  Hotend fan 25x25x10.4 mm
+                           Sits in the +x carriage pocket blowing through the wall onto the Goliath
+                           (not the stock IR3 fan size; stock fan not reused)
+                           Trim the 4 outside corner bosses ~2.5 mm so the screw heads sit flush
+  [Buy      ]         4 x  M2.5 x 12 SHCS - fan
+                           Heads on the fan's outside face / through the fan corner holes into the 4
+                           fan-pocket inserts
+  [Buy      ]         4 x  M3 x 8 SHCS - mount plate to carriage
+                           1.5 mm mount plate into the 4 front-plate inserts
+  [Buy      ]         2 x  M3 x 20 SHCS - stock carriage block to carriage
+                           Head on the far face of the stock block / 10 mm block into the inserts at x
+                           11.2/26.2 (M3x25 would bottom out)
+
+BELT BEAST TOOLHEAD
+-------------------
+  [Print    ]         1 x  Front cover v8 (2-color BELT BEAST inlay)
+                           Orca project: Body = filament 1, Text = filament 2. Use the plain version for 1
+                           color
+                           File: Print/Toolhead/Front cover v8.3mf ; STEP/Toolhead/Front cover v8.step
+  [Print    ]     (alt) x  Front cover v8 plain (no text)
+                           Single-color alternative
+                           File: Print/Toolhead/Front cover v8 plain.3mf ; STEP/Toolhead/Front cover v8
+                           plain.step
+  [Buy      ]         3 x  M2.5 x 25 countersunk screw - front cover
+  [Buy      ]         1 x  M3 x 10 SHCS - front cover to carriage
+                           Down the tube in the cover chin / 3 mm pad + 7 mm into the front-face middle
+                           insert
+  [Buy      ]         4 x  M3 x 5 brass hex standoff - toolhead PCB
+                           Under the stock toolhead board
+  [Buy      ]         1 x  M3 x 12 brass hex standoff + 1 mm washer
+                           Cover mount at PCB hole C
+  [Print    ]         1 x  Left cutter clip (cutter ramp)
+                           Clips on the left end block; the Mellow cutter lever hits it to cut
+                           File: Print/Toolhead/Left cutter clip.3mf ; STEP/Toolhead/Left cutter clip.step
+  [Buy      ]         1 x  Zip tie - cutter clip
+                           Through the 2 front ears around the left end block

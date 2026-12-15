@@ -1,0 +1,5 @@
+*.FCBak
+*.FCStd1
+*.bak*
+*~
+__pycache__/
