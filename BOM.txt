@@ -88,10 +88,8 @@ BELT BEAST TOOLHEAD
   [Buy      ]         1 x  M3 x 10 SHCS - front cover to carriage
                            Down the tube in the cover chin / 3 mm pad + 7 mm into the front-face middle
                            insert
-  [Buy      ]         4 x  M3 x 5 brass hex standoff - toolhead PCB
-                           Under the stock toolhead board
-  [Buy      ]         1 x  M3 x 12 brass hex standoff + 1 mm washer
-                           Cover mount at PCB hole C
+  [Reuse    ]         1 x  Brass standoff 13 mm (stock IR3 V2 toolhead PCB)
+                           The one removed with the stock PCB; refit at PCB hole C. No standoffs to buy
   [Print    ]         1 x  Left cutter clip (cutter ramp)
                            Clips on the left end block; the Mellow cutter lever hits it to cut
                            File: Print/Toolhead/Left cutter clip.3mf ; STEP/Toolhead/Left cutter clip.step

@@ -26,7 +26,6 @@ BELT BEAST TOOLHEAD,Front cover v8 (2-color BELT BEAST inlay),1,Print,"Orca proj
 BELT BEAST TOOLHEAD,Front cover v8 plain (no text),(alt),Print,Single-color alternative,Print/Toolhead/Front cover v8 plain.3mf ; STEP/Toolhead/Front cover v8 plain.step
 BELT BEAST TOOLHEAD,M2.5 x 25 countersunk screw - front cover,3,Buy,,
 BELT BEAST TOOLHEAD,M3 x 10 SHCS - front cover to carriage,1,Buy,Down the tube in the cover chin / 3 mm pad + 7 mm into the front-face middle insert,
-BELT BEAST TOOLHEAD,M3 x 5 brass hex standoff - toolhead PCB,4,Buy,Under the stock toolhead board,
-BELT BEAST TOOLHEAD,M3 x 12 brass hex standoff + 1 mm washer,1,Buy,Cover mount at PCB hole C,
+BELT BEAST TOOLHEAD,Brass standoff 13 mm (stock IR3 V2 toolhead PCB),1,Reuse,The one removed with the stock PCB; refit at PCB hole C. No standoffs to buy,
 BELT BEAST TOOLHEAD,Left cutter clip (cutter ramp),1,Print,Clips on the left end block; the Mellow cutter lever hits it to cut,Print/Toolhead/Left cutter clip.3mf ; STEP/Toolhead/Left cutter clip.step
 BELT BEAST TOOLHEAD,Zip tie - cutter clip,1,Buy,Through the 2 front ears around the left end block,
