@@ -25,7 +25,7 @@ BELT BEAST TOOLHEAD,Hotend fan 25x25x10.4 mm,1,Buy,Sits in the +x carriage pocke
 BELT BEAST TOOLHEAD,M2.5 x 12 SHCS - fan,4,Buy,Heads on the fan's outside face / through the fan corner holes into the 4 fan-pocket inserts,
 BELT BEAST TOOLHEAD,M3 x 8 SHCS - mount plate to carriage,4,Buy,1.5 mm mount plate into the 4 front-plate inserts,
 BELT BEAST TOOLHEAD,M3 x 20 SHCS - stock carriage block to carriage,2,Buy,Head on the far face of the stock block / 10 mm block into the inserts at x 11.2/26.2 (M3x25 would bottom out),
-BELT BEAST TOOLHEAD,Front cover v8 (2-color BELT BEAST inlay),1,Print,"Orca project: Body = filament 1, Text = filament 2. Use the plain version for 1 color",Print/Toolhead/Front cover v8.3mf ; STEP/Toolhead/Front cover v8.step
+BELT BEAST TOOLHEAD,Front cover v8 (2-color Sabertooth logo inlay),1,Print,"Orca project: Body = filament 1, Logo = filament 2. Use the plain version for 1 color. Print it with a 0.25 mm nozzle (finest lines and gaps 0.3 mm)",Print/Toolhead/Front cover v8.3mf ; STEP/Toolhead/Front cover v8.step
 BELT BEAST TOOLHEAD,Front cover v8 plain (no text),(alt),Print,Single-color alternative,Print/Toolhead/Front cover v8 plain.3mf ; STEP/Toolhead/Front cover v8 plain.step
 BELT BEAST TOOLHEAD,M2.5 x 25 countersunk screw - front cover,3,Buy,,
 BELT BEAST TOOLHEAD,M3 x 10 SHCS - front cover to carriage,1,Buy,Down the tube in the cover chin / 3 mm pad + 7 mm into the front-face middle insert,

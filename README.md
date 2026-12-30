@@ -28,7 +28,7 @@ Then go to http://localhost:8000.
 - **Mellow filament cutter**, triggered by running the toolhead into the left end block. No extra motor.
 - **Ready for multicolor** with a CN3D MMX and Happy Hare.
 - **Mellow Fly ALPS load cell** (optional) for automatic pressure advance with autopa.
-- **Front cover** with a 2-color BELT BEAST inlay, or plain so you can add your own design.
+- **Front cover** with a 2-color Sabertooth logo inlay, or plain so you can add your own design.
 
 | Next to the stock toolhead | CPAP duct |
 |---|---|
@@ -54,7 +54,7 @@ Then go to http://localhost:8000.
 ## Printing notes
 
 - Print the carriage, CPAP duct and LGX bracket in a heat-resistant material. They sit next to the hotend.
-- `Front cover v8.3mf` is a 2-color project: body = filament 1, text = filament 2.
+- `Front cover v8.3mf` is a 2-color project: body = filament 1, logo = filament 2. Print it with a 0.25 mm nozzle: the logo's finest lines and gaps are 0.3 mm.
 - `Carriage.3mf` is one solid, already in print orientation.
 
 ## Motor cooling

@@ -89,9 +89,9 @@ BELT BEAST TOOLHEAD
 
 BELT BEAST TOOLHEAD
 -------------------
-  [Print    ]         1 x  Front cover v8 (2-color BELT BEAST inlay)
-                           Orca project: Body = filament 1, Text = filament 2. Use the plain version for 1
-                           color
+  [Print    ]         1 x  Front cover v8 (2-color Sabertooth logo inlay)
+                           Orca project: Body = filament 1, Logo = filament 2. Use the plain version for 1
+                           color. Print it with a 0.25 mm nozzle (finest lines and gaps 0.3 mm).
                            File: Print/Toolhead/Front cover v8.3mf ; STEP/Toolhead/Front cover v8.step
   [Print    ]     (alt) x  Front cover v8 plain (no text)
                            Single-color alternative
