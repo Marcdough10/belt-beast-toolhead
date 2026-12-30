@@ -38,6 +38,9 @@ BELT BEAST TOOLHEAD
   [Buy      ]         1 x  PTFE tube - hotend
                            Through the carriage into the Goliath. Fit the hotend first, then cut the PTFE
                            flush with the base of the blade clearance before the cutter goes on
+  [Buy      ]         1 x  PTFE tube - LGX bracket drop tube
+                           Push it up into the drop tube from the bottom, to the ridge inside near the ball,
+                           leaving 1 mm out of the bottom; that 1 mm seats in the recess in the cutter
   [Buy      ]         1 x  D2F micro switch (filament sensor)
                            Mounted horizontal with 2x M2 screws parallel to filament
   [Buy      ]         1 x  Steel ball 6 mm (filament sensor)
@@ -49,14 +52,17 @@ BELT BEAST TOOLHEAD
   [Buy      ]         1 x  Mellow Fly ALPS load cell
                            Optional, for autopa pressure advance. The ALPS PCB mounts offset to the left so
                            its USB-C port clears the extruder (modelled as placeholders)
+  [Buy      ]         1 x  M2.5 x 6 screw - ALPS board
+                           Short screw (4 to 6 mm) into the insert in the bracket boss above the shelf
   [Buy      ]         1 x  CPAP blower for part cooling
                            WS7040-class CPAP fan + controller (separate from motor cooling)
   [Buy      ]        11 x  M3 heat-set insert (nutsert)
                            Carriage: 4 mount plate + 2 stock block (x 11.2/26.2) + 4 CPAP (2 wings + 2
                            bottom) + 1 front face middle (front cover)
                            Press each one flush with the face, not deeper
-  [Buy      ]         8 x  M2.5 heat-set insert (nutsert)
+  [Buy      ]         9 x  M2.5 heat-set insert (nutsert)
                            Carriage: 4 top (LGX bracket) + 4 fan pocket floor (hotend fan)
+                           LGX bracket: 1 in the boss above the shelf (ALPS board)
                            Press each one flush with the face, not deeper
   [Buy      ]         4 x  M2.5 x 10 SHCS - LGX bracket to carriage
                            6 mm bracket wall + 4 mm into the carriage insert

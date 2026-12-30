@@ -8,13 +8,15 @@ BELT BEAST TOOLHEAD,IR3 V2 nozzle (long cone),1,Buy,"IdeaFormer IR3 V2 hardened 
 BELT BEAST TOOLHEAD,Bondtech LGX Lite V2 extruder,1,Buy,,Model in CAD/Belt Beast assembly.FCStd
 BELT BEAST TOOLHEAD,Mellow filament cutter,1,Buy,5 mm plate (mounted flipped),Model in CAD/Belt Beast assembly.FCStd
 BELT BEAST TOOLHEAD,PTFE tube - hotend,1,Buy,Through the carriage into the Goliath. Fit the hotend first; then cut the PTFE flush with the base of the blade clearance before the cutter goes on,
+BELT BEAST TOOLHEAD,PTFE tube - LGX bracket drop tube,1,Buy,Push it up into the drop tube from the bottom to the ridge inside near the ball; leave 1 mm out of the bottom; that 1 mm seats in the recess in the cutter,
 BELT BEAST TOOLHEAD,D2F micro switch (filament sensor),1,Buy,Mounted horizontal with 2x M2 screws parallel to filament,
 BELT BEAST TOOLHEAD,Steel ball 6 mm (filament sensor),1,Buy,"6 mm steel ball, same as the CN3D MMX gate sensors (spare from the MMX kit). The seat fits 6 mm; 1/4 inch (6.35 mm) is the only other size that would work",
 BELT BEAST TOOLHEAD,M2 x 10 screw - D2F switch,2,Buy,2.7 mm bracket wall + 5.8 mm switch + ~1.5 mm into the Ø1.6 pilot (M2x12 bottoms out),
 BELT BEAST TOOLHEAD,Mellow Fly ALPS load cell,1,Buy,"Optional, for autopa pressure advance. The ALPS PCB mounts offset to the left so its USB-C port clears the extruder (modelled as placeholders)",
+BELT BEAST TOOLHEAD,M2.5 x 6 screw - ALPS board,1,Buy,Short screw (4 to 6 mm) into the insert in the bracket boss above the shelf,
 BELT BEAST TOOLHEAD,CPAP blower for part cooling,1,Buy,WS7040-class CPAP fan + controller (separate from motor cooling),
 BELT BEAST TOOLHEAD,M3 heat-set insert (nutsert),11,Buy,Carriage: 4 mount plate + 2 stock block (x 11.2/26.2) + 4 CPAP (2 wings + 2 bottom) + 1 front face middle (front cover) / Press each one flush with the face; not deeper,
-BELT BEAST TOOLHEAD,M2.5 heat-set insert (nutsert),8,Buy,Carriage: 4 top (LGX bracket) + 4 fan pocket floor (hotend fan) / Press each one flush with the face; not deeper,
+BELT BEAST TOOLHEAD,M2.5 heat-set insert (nutsert),9,Buy,Carriage: 4 top (LGX bracket) + 4 fan pocket floor (hotend fan) / LGX bracket: 1 in the boss above the shelf (ALPS board) / Press each one flush with the face; not deeper,
 BELT BEAST TOOLHEAD,M2.5 x 10 SHCS - LGX bracket to carriage,4,Buy,6 mm bracket wall + 4 mm into the carriage insert,
 BELT BEAST TOOLHEAD,M2.5 x 10 SHCS - LGX Lite to bracket,4,Buy,5 mm bracket wall into the LGX,
 BELT BEAST TOOLHEAD,M2.5 x 16 SHCS - hotend,4,Buy,From the top of the Mellow cutter / through cutter (5 mm) + carriage (3.7 mm) into the Goliath top disk (tapped / 3.4 mm) / tip ends ~0.9 mm below the disk in the fin gap,
