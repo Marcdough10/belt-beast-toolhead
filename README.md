@@ -8,6 +8,18 @@ A toolhead upgrade for the **IdeaFormer IR3 V2** belt printer, by **Marcus Dough
 
 **[Belt Beast Toolhead Build Guide (PDF)](Build%20Guide/Belt%20Beast%20Toolhead%20Build%20Guide.pdf)**: 21 steps, from heat-set inserts to the finished toolhead. You build it on the bench first, so the printer keeps working until the swap.
 
+## Assembly animation
+
+**[Assembly Animation/](Assembly%20Animation/)**: the whole build animated in 3D from the FreeCAD assembly, step by step, with the teardown photos. Drag to orbit, scroll to zoom.
+
+It loads its model with the browser's fetch, so it won't open straight from the file. Serve the folder and open it:
+
+```bash
+cd "Assembly Animation" && python3 -m http.server 8000
+```
+
+Then go to http://localhost:8000.
+
 ## Features
 
 - **CPAP part cooling.** A remote blower feeds a duct around the nozzle, with no part fan on the toolhead.
@@ -32,6 +44,7 @@ A toolhead upgrade for the **IdeaFormer IR3 V2** belt printer, by **Marcus Dough
 | Folder | Contents |
 |---|---|
 | `Build Guide/` | Guide as PDF and HTML |
+| `Assembly Animation/` | 3D assembly animation (open through a local web server) |
 | `Print/` | Print-ready 3MF files |
 | `STEP/` | The same parts as STEP |
 | `CAD/` | FreeCAD file of the full printer assembly |

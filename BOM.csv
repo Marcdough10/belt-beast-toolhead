@@ -33,4 +33,4 @@ BELT BEAST TOOLHEAD,Brass standoff 13 mm (stock IR3 V2 toolhead PCB),1,Reuse,The
 BELT BEAST TOOLHEAD,Brass standoff M3 x 5 (stock IR3 V2; under the toolhead PCB),4,Reuse,Stock. They stay on the stock carriage block; the PCB mounts on them,
 BELT BEAST TOOLHEAD,M3 screw - toolhead PCB (stock),1,Reuse,One of the stock PCB screws from the teardown. Refit it in the hole to the right of C,
 BELT BEAST TOOLHEAD,Left cutter clip (cutter ramp),1,Print,Clips on the left end block; the Mellow cutter lever hits it to cut,Print/Toolhead/Left cutter clip.3mf ; STEP/Toolhead/Left cutter clip.step
-BELT BEAST TOOLHEAD,Zip tie - cutter clip,1,Buy,Through the 2 front ears around the left end block,
+BELT BEAST TOOLHEAD,Zip tie,3,Buy,"Cutter clip: through the 2 loops on its front, top to bottom (not around the end block). Carriage: left side, in from the front through the slot behind the round cut, out toward the CPAP duct, around the wires. Front cover: through the band at the top of the wire chute, around the wires",

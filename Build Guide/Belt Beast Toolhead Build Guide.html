@@ -185,7 +185,7 @@ footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--li
   <a href="#before"><span class="n">Start</span><span class="t">Before you start</span><span class="s">Print, buy, tools</span></a>
   <a href="#toolhead"><span class="n">Steps 1-6</span><span class="t">Build the new toolhead</span><span class="s">On the bench, printer still works</span></a>
   <a href="#teardown"><span class="n">Steps 7-16</span><span class="t">Remove the stock toolhead</span><span class="s">Block and belts stay put</span></a>
-  <a href="#install"><span class="n">Steps 17-21</span><span class="t">Install</span><span class="s">Block, PCB, cover, cutter clip</span></a>
+  <a href="#install"><span class="n">Steps 17-21</span><span class="t">Install</span><span class="s">Block, PCB, cover, clip, zip ties</span></a>
   <a href="#klipper"><span class="n">Software</span><span class="t">Klipper</span><span class="s">ALPS, autopa, bed mesh</span></a>
 </nav>
 
@@ -456,7 +456,7 @@ footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--li
         <div class="need"><span class="label">You need</span><div class="chips"><span class="chip">1.5 mm hex key</span></div></div>
         <ol class="do">
           <li>Remove the 3 screws and the 13 mm brass standoff from the PCB.</li>
-          <li>Keep the PCB, the brass standoff and the screws. They all go back on the new toolhead.</li>
+          <li>Keep the PCB, the 13 mm brass standoff and one of the 3 PCB screws. They go back on the new toolhead. The other 2 PCB screws aren't reused.</li>
           <li>Leave the small brass standoffs under the PCB on the carriage block. They are stock and stay there.</li>
         </ol>
       </div>
@@ -480,7 +480,7 @@ footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--li
 
 </section>
 <section id="install">
-  <div class="sec-head"><span class="kicker">Steps 17-21</span><h2>Install the new toolhead</h2><p>Bolt the new toolhead to the stock carriage block, then refit the stock PCB and add the cover and cutter clip.</p></div>
+  <div class="sec-head"><span class="kicker">Steps 17-21</span><h2>Install the new toolhead</h2><p>Bolt the new toolhead to the stock carriage block, then refit the stock PCB, add the cover and cutter clip, and finish with the zip ties.</p></div>
 
   <article class="step" id="step-17">
     <div class="step-head"><span class="step-num">17</span><h3>Bolt the new toolhead to the carriage block</h3></div>
@@ -505,13 +505,14 @@ footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--li
       <div class="step-text">
         <div class="need"><span class="label">You need</span><div class="chips"><span class="chip">Stock toolhead PCB</span><span class="chip">Stock 13 mm brass standoff</span><span class="chip">Stock PCB screw</span></div></div>
         <ol class="do">
-          <li>Take the stock PCB, the brass standoff and the screws you removed in the teardown.</li>
+          <li>Take the stock PCB, the 13 mm brass standoff and one of the PCB screws you removed in the teardown.</li>
           <li>Mount the board on the small brass standoffs that stayed on the stock carriage block, with the plugs at the bottom.</li>
           <li>Refit the stock 13 mm brass standoff at the center hole (C). The front cover screws into it.</li>
-          <li>Put one of the stock screws back in the hole to the right of C.</li>
+          <li>Put the stock PCB screw back in the hole to the right of C.</li>
+          <li>A and B are the two holes at the top of the carriage block, at the top corners of the PCB. Two of the cover screws go into them in step 19.</li>
           <li>Plug in the 4 plugs along the bottom edge, left to right: extruder, hotend fan, thermistor, heater (same as step 12).</li>
         </ol>
-        <p class="tip"><strong>Nothing to buy.</strong> The stock standoffs and screws are reused, so no extra standoffs or washers are needed.</p>
+        <p class="tip"><strong>Nothing to buy.</strong> The stock standoffs and one stock screw are reused, so no extra standoffs or washers are needed.</p>
       </div>
     </div>
   </article>
@@ -521,10 +522,11 @@ footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--li
     <div class="step-body">
       <div class="step-img"><img src="images/t10_cover.png" alt="The Belt Beast front cover fitted over the PCB."></div>
       <div class="step-text">
-        <div class="need"><span class="label">You need</span><div class="chips"><span class="chip">Front cover v8</span><span class="chip"><b>3x</b>M2.5 x 25 countersunk</span><span class="chip"><b>1x</b>M3 x 10 SHCS</span><span class="chip">Zip tie</span></div></div>
+        <div class="need"><span class="label">You need</span><div class="chips"><span class="chip">Front cover v8</span><span class="chip"><b>3x</b>M2.5 x 25 countersunk</span><span class="chip"><b>1x</b>M3 x 10 SHCS</span></div></div>
         <ol class="do">
-          <li>Route the wires through the cover's chute, and hold the bundle with a zip tie through the band.</li>
-          <li>Fit the cover: 3 countersunk screws into the posts at A and B and the stock brass standoff at C, then the M3 x 10 down the chin tube into the carriage's middle insert.</li>
+          <li>Route the wires up through the cover's chute and under the band at the top. The zip tie goes on in step 20.</li>
+          <li>Fit the cover with the 3 M2.5 x 25 countersunk screws: the two top holes (A and B) go down the cover's posts into the carriage block, and the middle hole (C) into the brass standoff.</li>
+          <li>Then drop the M3 x 10 down the chin tube into the carriage's middle insert.</li>
         </ol>
         <p class="tip"><strong>Make it yours.</strong> Front cover v8 plain has no text, so you can add your own design.</p>
       </div>
@@ -532,15 +534,18 @@ footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--li
   </article>
 
   <article class="step" id="step-20">
-    <div class="step-head"><span class="step-num">20</span><h3>Cutter clip on the end block</h3></div>
+    <div class="step-head"><span class="step-num">20</span><h3>Cutter clip and zip ties</h3></div>
     <div class="step-body">
       <div class="step-img"><img src="images/t11_cutter_clip.png" alt="The orange cutter clip on the left end block of the gantry."></div>
       <div class="step-text">
-        <div class="need"><span class="label">You need</span><div class="chips"><span class="chip">Left cutter clip</span><span class="chip">Zip tie</span></div></div>
+        <div class="need"><span class="label">You need</span><div class="chips"><span class="chip">Left cutter clip</span><span class="chip"><b>3x</b>Zip tie</span></div></div>
         <ol class="do">
-          <li>Clip the ramp onto the left end block.</li>
-          <li>Run a zip tie through both front ears and around the end block, then pull it tight.</li>
-          <li>To cut, the toolhead runs to the left and the cutter lever hits this ramp.</li>
+          <li>Feed the clip over the rods a little way in from the left end block. Its hooks go over both rods from the front.</li>
+          <li>Push it along the rods until it sits hard against the end block.</li>
+          <li>Cutter clip: run a zip tie through the two loops on the front of the clip, top to bottom. It doesn't go around the end block. Pull it tight.</li>
+          <li>Carriage: on the left side, push a zip tie in from the front through the slot that runs behind the round cut, so it comes out toward the CPAP duct. Bring it back around the wires in the cut and pull it tight.</li>
+          <li>Front cover: run a zip tie through the band at the top of the wire chute and around the wires.</li>
+          <li>Trim all three tails. To cut, the toolhead runs to the left and the cutter lever hits the ramp.</li>
         </ol>
         <p class="tip"><strong>Klipper.</strong> Cap the bed mesh at X225 so probing stays out of the cutter zone (see Klipper below).</p>
       </div>

@@ -111,5 +111,8 @@ BELT BEAST TOOLHEAD
   [Print    ]         1 x  Left cutter clip (cutter ramp)
                            Clips on the left end block; the Mellow cutter lever hits it to cut
                            File: Print/Toolhead/Left cutter clip.3mf ; STEP/Toolhead/Left cutter clip.step
-  [Buy      ]         1 x  Zip tie - cutter clip
-                           Through the 2 front ears around the left end block
+  [Buy      ]         3 x  Zip tie
+                           Cutter clip: through the 2 loops on its front, top to bottom (not around the
+                           end block). Carriage: left side, in from the front through the slot behind the
+                           round cut, out toward the CPAP duct, and around the wires. Front cover: through
+                           the band at the top of the wire chute, around the wires

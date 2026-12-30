@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Belt Beast toolhead assembly</title>
+<meta name="claude:search" content="An animated 3D assembly of the Belt Beast toolhead for the IdeaFormer IR3 V2 belt printer, built from the FreeCAD model. Parts fly in step by step while a side panel shows the hardware needed and build photos. Play, pause, scrub the timeline or jump to a step, and drag to orbit the model. Like an exploded-view assembly video or interactive build instructions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#f2f3f4,#111315);--panel:light-dark(#ffffff,#1a1d20);--ink:light-dark(#16181b,#eceef0);
+  --muted:light-dark(#5a6068,#9aa1a9);--line:light-dark(#d6d9dd,#2d3136);--chip:light-dark(#eceef0,#24282c);
+  --accent:light-dark(#e2550f,#ff7a33);--accent-ink:light-dark(#fff,#111315);--tip:light-dark(#fff3ea,#2a1d14);--tipline:light-dark(#f3c4a6,#5c3a24)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans","Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;letter-spacing:.02em;line-height:1.05;margin:0;text-transform:uppercase}
+h1{font-size:clamp(1.6rem,4vw,2.4rem)}
+h2{font-size:clamp(1.5rem,3.4vw,2.1rem)}
+header{max-width:1400px;margin:0 auto;padding:18px 16px 12px;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline}
+header p{margin:0;color:var(--muted);font-size:.95rem}
+main{max-width:1400px;margin:0 auto;padding:0 16px 32px;display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--panel)}
+#stage{position:relative;height:min(74vh,760px);min-height:420px;background:radial-gradient(120% 90% at 50% 35%,#ffffff 0%,#e9ecef 55%,#d5dade 100%);cursor:grab;touch-action:none}
+#stage:active{cursor:grabbing}
+#stage canvas{display:block;width:100%;height:100%}
+#load{position:absolute;inset:0;display:grid;place-content:center;gap:10px;text-align:center;color:#3a3f45;font-size:.95rem}
+#load .bar{width:240px;height:6px;border-radius:3px;background:#cfd4d9;overflow:hidden}
+#load .bar i{display:block;height:100%;width:0;background:#e2550f}
+#badge{position:absolute;left:16px;top:14px;display:flex;align-items:baseline;gap:10px;pointer-events:none;color:#16181b}
+#badge b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:3.2rem;line-height:1;color:#e2550f}
+#badge span{font-family:Anton,Impact,sans-serif;font-size:1.25rem;text-transform:uppercase;letter-spacing:.02em;max-width:24ch}
+#labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.lbl{position:absolute;left:0;top:0;background:#16181b;color:#fff;font-size:13px;line-height:1.3;padding:4px 9px;border-radius:4px;white-space:nowrap;box-shadow:0 1px 3px rgba(0,0,0,.25);border-left:3px solid #e2550f}
+#leaders{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#leaders line{stroke:#16181b;stroke-width:1;opacity:.55}
+#leaders circle{fill:#e2550f;stroke:#fff;stroke-width:2}
+#hint{position:absolute;right:14px;bottom:12px;font-size:.8rem;color:#5a6068;pointer-events:none}
+aside{border-left:1px solid var(--line);display:grid;grid-template-rows:auto 1fr;max-height:min(74vh,760px);min-height:420px;overflow:auto}
+#info{padding:16px 18px;display:grid;gap:12px;align-content:start}
+#info .kick{color:var(--accent);font-weight:600;font-size:.85rem}
+.label{font-size:.78rem;color:var(--muted);font-weight:500;margin-bottom:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:.82rem;background:var(--chip);border-radius:4px;padding:3px 8px}
+.chip b{color:var(--accent);font-weight:600;margin-right:4px}
+ol{margin:0;padding-left:1.25em;display:grid;gap:5px;font-size:.95rem}
+.tip{background:var(--tip);border:1px solid var(--tipline);border-radius:4px;padding:8px 11px;font-size:.88rem;margin:0}
+.tip strong{color:var(--accent)}
+figure{margin:0;background:#111;display:grid}
+figure img{display:block;width:100%;height:auto;max-height:340px;object-fit:contain;background:#111}
+figcaption{background:var(--panel);padding:7px 12px;font-size:.85rem;color:var(--muted);border-top:1px solid var(--line)}
+.dots{display:flex;gap:5px;padding:6px 12px;background:var(--panel)}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--accent)}
+#photo:empty{display:none}
+#bigphoto{position:absolute;inset:0;z-index:3;background:#0d0e10;opacity:0;pointer-events:none;transition:opacity .35s}
+#bigphoto.on{opacity:1;pointer-events:auto;cursor:zoom-in}
+#bigphoto img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#bigphoto .cap{position:absolute;left:0;right:0;bottom:0;color:#fff;font-size:1rem;padding:22px 16px 12px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:linear-gradient(transparent,rgba(0,0,0,.8))}
+#bigphoto .zoom{position:absolute;right:12px;top:12px;color:#fff;background:rgba(0,0,0,.55);border-radius:4px;padding:3px 8px;font-size:.8rem}
+#lightbox{position:fixed;inset:0;z-index:50;background:#000;display:none;cursor:zoom-out}
+#lightbox.on{display:block}
+#lightbox img{position:absolute;inset:0;margin:auto;max-width:100%;max-height:calc(100% - 52px);object-fit:contain;top:0;bottom:52px}
+#lightbox .cap{position:absolute;left:0;right:0;bottom:0;color:#fff;padding:14px 18px;font-size:1.05rem}
+#stage.dark #badge{text-shadow:0 1px 4px rgba(0,0,0,.9)}
+#bigphoto .dots{background:none;padding:0}
+#badge{z-index:4}
+#stage.dark #badge{color:#fff}
+#bar{grid-column:1/-1;border-top:1px solid var(--line);padding:10px 14px 12px;display:grid;gap:10px;background:var(--panel)}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+button,select{font:inherit;color:var(--ink);background:var(--chip);border:1px solid var(--line);border-radius:6px;min-height:44px;min-width:44px;padding:0 12px;cursor:pointer}
+button:hover,select:hover{border-color:var(--accent)}
+#play{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600;min-width:92px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#time{font-variant-numeric:tabular-nums;color:var(--muted);font-size:.9rem;min-width:92px}
+#scrub{flex:1 1 220px;accent-color:#e2550f;height:44px;margin:0}
+#steps{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:2px}
+#steps button{flex:none;min-height:36px;padding:0 10px;font-size:.85rem;scroll-snap-align:start;white-space:nowrap}
+#steps button.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+footer{max-width:1400px;margin:0 auto;padding:0 16px 40px;color:var(--muted);font-size:.85rem}
+footer a{color:var(--accent)}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}aside{border-left:0;border-top:1px solid var(--line);max-height:none;min-height:0}#stage{height:58vh;min-height:340px}#bar{grid-row:2}#badge b{font-size:2.4rem}#badge span{font-size:1.05rem}}
+@media(prefers-reduced-motion:reduce){#steps{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Belt Beast toolhead assembly</h1>
+  <p>Animated from the FreeCAD assembly, following the build guide and BOM. Drag to orbit, scroll to zoom.</p>
+</header>
+<main>
+  <div id="stage">
+    <div id="load"><div id="loadtxt">Loading the CAD model…</div><div class="bar"><i id="loadbar"></i></div></div>
+    <div id="badge"><b id="bnum"></b><span id="btitle"></span></div>
+    <div id="hint">Drag to orbit · scroll to zoom</div>
+    <div id="bigphoto" role="button" tabindex="0" aria-label="Open the photo full screen"></div>
+  </div>
+  <div id="lightbox" role="dialog" aria-label="Photo, full screen"></div>
+  <aside>
+    <div id="photo"></div>
+    <div id="info"></div>
+  </aside>
+  <div id="bar">
+    <div class="row">
+      <button id="prev" aria-label="Previous step">◀</button>
+      <button id="play">Play</button>
+      <button id="next" aria-label="Next step">▶</button>
+      <input id="scrub" type="range" min="0" max="100" step="0.01" value="0" aria-label="Timeline">
+      <span id="time">0:00 / 0:00</span>
+      <select id="speed" aria-label="Speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select>
+    </div>
+    <div id="steps" role="tablist" aria-label="Steps"></div>
+  </div>
+</main>
+<footer>Belt Beast by Marcus Doughten and Native Research. Carriage and CPAP duct remixed from the Voron Lich King Toolhead by sanakess. CC BY-NC-SA 4.0. Full steps, teardown details and motor cooling are in the <a href="../Build%20Guide/Belt%20Beast%20Toolhead%20Build%20Guide.pdf">Belt Beast Toolhead Build Guide</a>.</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const nrm = v => { const l = Math.hypot(...v); return v.map(x => x / l); };
+const mul = (v, s) => v.map(x => x * s);
+const U = nrm([0, 1, 1]), D = mul(U, -1), F = nrm([0, -1, 1]), B = mul(F, -1), R = [1, 0, 0];
+const C = [18, -45, 80];
+
+// ---------- part groups (FreeCAD object names; In*/PTFE/D2F/Ball/StockScrewD/BladeZone are placeholders built from the CAD holes) ----------
+const N = {
+  carriage: ['P001'],
+  insPlate: ['Fastener056','Fastener057','Fastener018','Fastener019'], insBlock: ['Fastener020','Fastener021'], insCover: ['InsCover0'],
+  insBack: ['Fastener043','Fastener045','Fastener026','Fastener027'],
+  insTop: ['Fastener022','Fastener023','Fastener024','Fastener025'],
+  insFan: ['InsFan0','InsFan1','InsFan2','InsFan3'],
+  blade: ['BladeZone'], ptfe: ['PTFE'], ptfeCut: ['PTFEExcess'],
+  cutter: ['P006'], wafer: ['AlpsWafer'], hotend: ['P002'],
+  hotScrews: ['Fastener038','Fastener039','Fastener040','Fastener041'],
+  fan: ['HotendFan'], chips: ['Chip0','Chip1','Chip2','Chip3'], fanScrews: ['Fastener048','Fastener049','Fastener050','Fastener051'],
+  bracket: ['P004'], ball: ['Ball'], d2f: ['D2F'], alps: ['P005'], d2fScrews: ['Fastener036','Fastener037'],
+  bptfe: ['BracketPTFE'], insAlps: ['InsAlps'], alpsScrew: ['AlpsScrew'],
+  brScrews: ['Fastener028','Fastener029','Fastener030','Fastener031'],
+  lgx: ['P003'], lgxScrews: ['Fastener032','Fastener033','Fastener034','Fastener035'],
+  duct: ['P'], ductScrews: ['Fastener042','Fastener044','Fastener046','Fastener047'],
+  plate: ['P008'], plateScrews: ['Fastener052','Fastener053','Fastener054','Fastener055'],
+  block: ['P007','P010'], blockScrews: ['Fastener058','Fastener059'],
+  stockStandoffs: ['THPCBStandoffs'], pcb: ['THPCB','THPCBComps','THPlugZone'], pcbTop: ['THPCBTopStandoff'], stockScrew: ['StockScrewD'],
+  cover: ['FrontCoverV8','FrontCoverV7Text'],
+  gantry: ['P011','P012'], clip: ['CutterRampTie'],
+  tieClip: ['TieClip'], tieCar: ['TieCarriage'], tieCover: ['TieCover'],
+  holes: ['HoleA','HoleB','HoleC'], coverHoles: ['CoverHoleA','CoverHoleB','CoverHoleC'],
+  coverScrews: ['CoverScrewA','CoverScrewB','CoverScrewC'], chinScrew: ['ChinScrew'],
+};
+const LABELS = {};
+const lab = (ids, t) => ids.forEach(id => { LABELS[id] = t; });
+lab([...N.insPlate, ...N.insBlock, ...N.insCover], 'M3 insert');
+lab(N.insBack, 'M3 insert'); lab([...N.insTop, ...N.insFan], 'M2.5 insert');
+lab(N.hotScrews, 'M2.5 × 16'); lab(N.fanScrews, 'M2.5 × 12'); lab(N.d2fScrews, 'M2 × 10'); lab(N.lgxScrews, 'M2.5 × 10');
+lab(N.brScrews, 'M2.5 × 10'); lab(N.ductScrews, 'M3 × 10'); lab(N.blockScrews, 'M3 × 20'); lab(N.plateScrews, 'M3 × 8');
+lab(N.chips, 'Trim ≈ 2.5 mm'); lab(N.ball, '6 mm steel ball'); lab(N.d2f, 'D2F switch'); lab(N.alps, 'ALPS board');
+lab(N.ptfe, 'PTFE tube'); lab(N.blade, 'Blade clearance'); lab(N.wafer, 'ALPS wafer'); lab(N.pcbTop, '13 mm standoff');
+lab(N.bptfe, 'PTFE tube · 1 mm out the bottom'); lab(N.insAlps, 'M2.5 insert'); lab(N.alpsScrew, 'M2.5 × 6');
+lab(N.stockScrew, 'Stock screw'); lab(N.stockStandoffs, 'Stock standoffs');
+lab([...N.tieClip, ...N.tieCar, ...N.tieCover], 'Zip tie');
+['A','B','C'].forEach((k, i) => { LABELS[N.holes[i]] = k; LABELS[N.coverHoles[i]] = k; });
+lab(N.coverScrews, 'M2.5 × 25 countersunk'); lab(N.chinScrew, 'M3 × 10');
+const STATIC = new Set([...N.gantry, ...N.clip, ...N.tieClip]);                      // never travel
+const ONBLOCK = new Set([...N.block, ...N.plate, ...N.blockScrews, ...N.plateScrews, ...N.stockStandoffs, ...STATIC]); // stay on the rods
+const BENCH = mul(B, 95);
+const BR = mul(U, 85);                                                 // bracket sub-assembly bench position
+const ON_BRACKET = [...N.bracket, ...N.ball, ...N.d2f, ...N.d2fScrews, ...N.bptfe, ...N.lgx, ...N.lgxScrews, ...N.insAlps, ...N.alps, ...N.alpsScrew];
+const ALPS_AT = [4.25, -19.54, 92.23];                                   // face of the ALPS boss above the bracket shelf (insert opening, axis F)
+const P0 = [18.69, -19.66, 65.79];                                     // filament axis through the hotend
+const add = (a, b) => a.map((x, i) => x + b[i]);
+
+// ---------- steps: times are seconds inside the step ----------
+// act: {ids, from, to, at, len, stagger, kind:'screw'|'fade'|'out'|'pulse', base}
+const FLUSH = ['Not too deep.', 'Stop as soon as each insert sits flush with the surface. Don’t push it past flush.'];
+const STEPS = [
+ { n:'01', chip:'Inserts, front', t:'Heat-set inserts: front face', dur:13.5, cam:{d:[0.55,-1,0.8], r:250},
+   need:[['','Carriage'],['7×','M3 insert']],
+   text:['Front face: 2 M3 inserts at the top for the stock carriage block, 4 for the mount plate, and 1 in the middle for the front cover.','Press each one in straight and square to the face.'],
+   tip:FLUSH,
+   acts:[{ids:N.carriage, from:mul(U,60), at:0, len:1.6, kind:'fade'}, {ids:N.insBlock, from:mul(F,30), at:2.0, len:1.2, stagger:1.3, kind:'insert'},
+         {ids:N.insPlate, from:mul(F,30), at:4.9, len:1.2, stagger:1.3, kind:'insert'}, {ids:N.insCover, from:mul(F,30), at:10.5, len:1.2, kind:'insert'}] },
+ { n:'01', chip:'Inserts, back', t:'Heat-set inserts: back face', dur:7.5, cam:{d:[0.55,0.95,-0.55], r:250},
+   need:[['4×','M3 insert']],
+   text:['Back face: 4 M3 inserts for the CPAP duct, 2 in the wings and 2 underneath.'],
+   tip:FLUSH,
+   acts:[{ids:N.insBack, from:mul(B,30), at:1.4, len:1.2, stagger:1.3, kind:'insert'}] },
+ { n:'01', chip:'Inserts, top', t:'Heat-set inserts: top face', dur:7.5, cam:{d:[0.75,0.25,1], r:240},
+   need:[['4×','M2.5 insert']],
+   text:['Top face: 4 M2.5 inserts for the LGX bracket.'],
+   tip:FLUSH,
+   acts:[{ids:N.insTop, from:mul(U,30), at:1.4, len:1.2, stagger:1.3, kind:'insert'}] },
+ { n:'01', chip:'Inserts, fan pocket', t:'Heat-set inserts: fan pocket', dur:7.5, cam:{d:[1,-0.3,0.35], r:230},
+   need:[['4×','M2.5 insert']],
+   text:['Right side: 4 M2.5 inserts in the floor of the fan pocket, for the hotend fan.'],
+   tip:FLUSH,
+   acts:[{ids:N.insFan, from:mul(R,30), at:1.4, len:1.2, stagger:1.3, kind:'insert'}] },
+ { n:'02', chip:'Blade clearance', t:'Check the blade clearance', dur:7, cam:{d:[0.55,0.6,0.75], r:190, t:P0},
+   need:[['','Carriage'],['','Hobby knife or small file']],
+   text:['The carriage has a clearance space under the cutter blade.','If the carriage was printed face down, Orca fills that space in. Clear it out before anything goes on top.'],
+   tip:['Check.','Nothing should stop the blade from moving across the filament path.'],
+   acts:[{ids:N.blade, at:0.8, len:5.6, kind:'pulse'}] },
+ { n:'02', chip:'Hotend and PTFE', t:'Hotend and PTFE', dur:12, cam:{d:[0.75,0.75,-0.3], r:300}, cams:[{at:5.2, d:[0.7,0.45,0.85], r:220, t:P0}],
+   need:[['','Goliath hotend'],['','ALPS wafer (optional)'],['','PTFE tube'],['','PTFE cutter']],
+   text:['The hotend goes on first. If you fit the ALPS, its 3 mm wafer goes between the hotend heatsink and the carriage.','Hold the Goliath under the carriage and push the PTFE down through it into the hotend.','Cut the PTFE flush with the base of the blade clearance.'],
+   tip:['No ALPS?','It works without it, but the hotend then sits 3 mm higher unless you add a spacer.'],
+   acts:[{ids:N.wafer, from:mul(D,45), at:0.4, len:1.2, kind:'fade'}, {ids:N.hotend, from:mul(D,90), at:1.6, len:1.8, kind:'fade'},
+         {ids:[...N.ptfe, ...N.ptfeCut], from:mul(U,60), at:4.0, len:2.2, kind:'fade'},
+         {ids:N.blade, at:6.6, len:2.6, kind:'pulse'}, {ids:N.ptfeCut, from:[0,0,0], to:add(mul(U,16), [24,0,0]), at:8.4, len:1.6, kind:'out'}] },
+ { n:'02', chip:'Cutter', t:'Filament cutter', dur:9, cam:{d:[0.75,0.75,-0.3], r:300},
+   need:[['','Mellow cutter'],['4×','M2.5 × 16 SHCS']],
+   text:['Set the Mellow cutter on top of the carriage, flipped so its lever points left.','Run the 4 M2.5 × 16 screws down through the cutter and carriage into the Goliath’s top disk.'],
+   acts:[{ids:N.cutter, from:mul(U,60), at:0.4, len:1.6, kind:'fade'}, {ids:N.hotScrews, at:2.8, len:1.2, stagger:1.0, kind:'screw'}] },
+ { n:'03', chip:'Trim fan', t:'Trim the hotend fan', dur:8, cam:{d:[1,-0.35,0.4], r:250, o:[60,0,0]},
+   need:[['','25 × 25 × 10 fan'],['','Flush cutters or hobby knife']],
+   text:['Trim the 4 corner bosses on the fan’s outside face, about 2.5 mm down (the height of an M2.5 screw head).','Cut across each corner boss only, not the round wall around the blades.'],
+   tip:['Why trim?','So the screw heads sit flush with or below the side of the carriage. Untrimmed, they stick out about 2.5 mm and hit the end block at the end of X travel.'],
+   photos:[['t03b_fan_trimmed.jpg','Corner bosses trimmed']],
+   acts:[{ids:N.fan, from:mul(R,95), to:mul(R,60), at:0.3, len:1.4, kind:'fade'}, {ids:N.chips, base:mul(R,60), from:mul(R,60), at:1.8, len:0.8, stagger:0.15, kind:'fade'},
+         {ids:N.chips, from:mul(R,60), to:[95,0,-30], at:3.8, len:1.3, stagger:0.4, kind:'out'}] },
+ { n:'03', chip:'Fit fan', t:'Fit the hotend fan', dur:10, cam:{d:[1,-0.3,0.35], r:250},
+   need:[['4×','M2.5 × 12 SHCS']],
+   text:['Put the fan in the right-side pocket, trimmed face out, blowing through the wall onto the Goliath’s fins.','Screw it in from outside into the 4 fan-pocket inserts. The heads should sit flush with or below the side of the carriage.','Run the fan wire through the groove in the fan-side wall.'],
+   tip:['New fan size.','This 25 mm fan is smaller than the stock IR3 fan. The stock fan is not reused.'],
+   photos:[['t03c_fan_fitted.jpg','Fan fitted, screw heads flush']],
+   acts:[{ids:N.fan, from:mul(R,60), at:0.3, len:1.8}, {ids:N.fanScrews, at:2.8, len:1.2, stagger:1.0, kind:'screw'}] },
+ { n:'04', chip:'Bracket underside', t:'LGX bracket: underneath first', dur:12.5, dim:true,
+   cam:{d:[0.55,-0.85,-0.75], r:230, t:add(add(P0, BR), [2,8,2])},
+   need:[['','LGX bracket'],['','6 mm steel ball'],['','D2F switch'],['2×','M2 × 10'],['','PTFE tube']],
+   text:['Do everything under the bracket on the bench, before it goes on the carriage.','Put the 6 mm steel ball into its seat, in from the same side the D2F switch goes on.','Mount the D2F switch flat, its 2 M2 × 10 screws parallel to the filament path.','Push a PTFE tube up into the drop tube from the bottom, to the little ridge inside near the ball, with 1 mm left sticking out of the bottom. That 1 mm seats in the recess in the cutter.'],
+   acts:[{ids:N.bracket, from:mul(U,150), to:BR, at:0.3, len:1.6, kind:'fade'}, {ids:N.ball, from:add(BR, mul(B,25)), to:BR, at:2.6, len:1.3, kind:'fade'},
+         {ids:N.d2f, from:add(BR, mul(B,25)), to:BR, at:4.6, len:1.4, kind:'fade'}, {ids:N.d2fScrews, base:BR, at:6.6, len:1.2, stagger:1.0, kind:'screw'},
+         {ids:N.bptfe, from:add(BR, mul(D,45)), to:BR, at:9.4, len:2.0, kind:'fade'}] },
+ { n:'04', chip:'Extruder on bracket', t:'Extruder on the bracket', dur:10, dim:true,
+   cam:{d:[0.95,-0.6,0.7], r:330, t:add(add(P0, BR), [0,0,22])},
+   need:[['','LGX Lite V2'],['4×','M2.5 × 10 SHCS']],
+   text:['Seat the LGX on the bracket.','Fix it with 4 M2.5 × 10 screws through the bracket wall into the LGX.'],
+   acts:[{ids:N.lgx, from:add(BR, mul(U,90)), to:BR, at:0.4, len:1.8, kind:'fade'}, {ids:N.lgxScrews, base:BR, at:3.0, len:1.2, stagger:1.0, kind:'screw'}] },
+ { n:'04', chip:'ALPS board', t:'ALPS board on the bracket', dur:11, dim:true,
+   cam:{d:[0.35,-0.95,0.7], r:250, t:add(ALPS_AT, add(BR, [6,-2,14]))},
+   need:[['1×','M2.5 insert'],['','ALPS board'],['1×','M2.5 × 6']],
+   text:['Turn the bracket round to the front.','Heat-set an M2.5 insert into the little boss above the shelf, flush with its face.','Fit the ALPS board offset to the left, so its USB-C port clears the extruder.','Fix it with one short M2.5 screw (4 to 6 mm) into the insert.'],
+   tip:['Order matters.','Finish the whole bracket on the bench. It goes on the carriage in the next step.'],
+   acts:[{ids:N.insAlps, from:add(BR, mul(F,30)), to:BR, at:1.8, len:1.2, kind:'insert'},
+         {ids:N.alps, from:add(BR, [-60,0,0]), to:BR, at:4.8, len:1.6, kind:'fade'}, {ids:N.alpsScrew, base:BR, at:7.2, len:1.3, kind:'screw'}] },
+ { n:'05', t:'Extruder assembly on the carriage', dur:9, cam:{d:[0.9,-0.6,0.9], r:340},
+   need:[['','Extruder assembly from step 4'],['4×','M2.5 × 10 SHCS']],
+   text:['Set the bracket and LGX assembly on the carriage.','Bolt it down with 4 M2.5 × 10 screws into the top inserts.'],
+   acts:[{ids:ON_BRACKET, from:BR, to:[0,0,0], at:0.4, len:2.2}, {ids:N.brScrews, at:3.2, len:1.2, stagger:1.0, kind:'screw'}] },
+ { n:'06', t:'CPAP part-cooling duct', dur:9.5, cam:{d:[0.55,0.95,-0.5], r:320},
+   need:[['','CPAP duct'],['4×','M3 × 10 SHCS']],
+   text:['Slide the duct up around the hotend.','Screw it on with 4 M3 × 10 screws: 2 through the wings and 2 underneath.'],
+   tip:['Check.','The duct walls are about 1.2 mm thick. Snug the screws, don’t crank them.'],
+   photos:[['t06b_duct_photo.jpg','The duct fitted around the Goliath']],
+   acts:[{ids:N.duct, from:mul(D,80), at:0.3, len:1.8, kind:'fade'}, {ids:N.ductScrews, at:2.8, len:1.2, stagger:1.0, kind:'screw'}] },
+ { n:'07–16', t:'Remove the stock toolhead', dur:36, cam:{d:[0.55,-1,0.75], r:560, o:[0,25,5]}, teardown:true,
+   need:[['','1.5 mm hex key'],['','2 mm hex key'],['','2.5 mm hex key']],
+   text:['Unload the filament, power off, unplug the printer and let the hotend cool.','Take the stock toolhead apart as the photos show.','The stock carriage block, its 1.5 mm mount plate and the small brass standoffs under the PCB stay on the X rods. Don’t touch the belts.'],
+   tip:['Keep these.','The stock PCB, its 13 mm brass standoff and one of the 3 PCB screws go back on. The other 2 PCB screws aren’t reused.'],
+   photos:[['td09_cover_screw.jpg','09 · Remove the center screw on the stock cover'],['td10_back_screws.jpg','10 · Remove the 4 screws at the bottom of the back side'],
+     ['td11_fan_plugs.jpg','11 · Slide the cover off slowly and unplug both part-cooling fans'],['td12_plugs.jpg','12 · Unplug extruder, hotend fan, thermistor, heater (left to right)'],
+     ['td13a_coupler_screws.jpg','13 · Remove the 2 top screws beside the PTFE coupler'],['td13b_tip_screws.jpg','13 · Then the 2 screws near the nozzle tip'],
+     ['td14_hotend_fan.jpg','14 · Take off the stock hotend fan and the parts under the mount plate'],['td15_pcb_screws.jpg','15 · Remove the 3 PCB screws and the 13 mm brass standoff'],
+     ['td16_block_screws.jpg','16 · Remove the 2 M3 screws in the block. The old toolhead comes off']],
+   acts:[{ids:N.gantry, from:[0,0,0], at:1.6, len:1.6, kind:'fade'}, {ids:[...N.block, ...N.plate, ...N.stockStandoffs], from:[0,0,0], at:2.6, len:1.4, kind:'fade'}] },
+ { n:'17', t:'Bolt the toolhead to the carriage block', dur:10, cam:{d:[0.55,-1,0.55], r:360},
+   need:[['2×','M3 × 20 SHCS'],['4×','M3 × 8 SHCS']],
+   text:['Hold the new toolhead against the stock carriage block, still on the X rods.','Run the 2 M3 × 20 screws through the center of the block into the carriage.','Fix the mount plate with the 4 M3 × 8 screws into the front inserts.'],
+   tip:['Length matters.','M3 × 25 bottoms out. Use M3 × 20.'],
+   acts:[{ids:N.blockScrews, at:3.0, len:1.2, stagger:1.0, kind:'screw'}, {ids:N.plateScrews, at:5.4, len:1.0, stagger:0.9, kind:'screw'}] },
+ { n:'18', t:'Toolhead PCB', dur:11.5, cam:{d:[0.2,-1,0.95], r:330},
+   need:[['','Stock toolhead PCB'],['','Stock 13 mm brass standoff'],['','Stock PCB screw']],
+   text:['The small brass standoffs are stock and stayed on the carriage block. Mount the stock PCB on them, plugs at the bottom.','Refit the 13 mm brass standoff at the center hole (C). The cover screws into it.','The hole to the right of it takes one of the stock PCB screws you took out.','A and B are the two holes at the top of the carriage block. The other two cover screws go into them.','Plug in, left to right: extruder, hotend fan, thermistor, heater.'],
+   tip:['Nothing to buy.','The stock standoffs and that one screw are the right size.'],
+   acts:[{ids:N.pcb, from:mul(F,70), at:0.4, len:1.6, kind:'fade'}, {ids:N.pcbTop, from:mul(F,40), at:2.8, len:1.3, kind:'fade'},
+         {ids:N.stockScrew, at:5.0, len:1.4, kind:'screw'},
+         {ids:N.holes, at:7.0, len:4.2, kind:'pulse'}] },
+ { n:'19', t:'Front cover', dur:13, cam:{d:[0.6,-1,0.45], r:350},
+   need:[['','Front cover v8'],['3×','M2.5 × 25 countersunk'],['1×','M3 × 10 SHCS']],
+   text:['Route the wires up through the cover’s chute and under the band at the top. The zip tie goes on at the end.','Fit the cover: 3 countersunk screws into the posts at A and B and the standoff at C.','Then the M3 × 10 down the chin tube into the M3 insert in the middle of the front face.'],
+   photos:[['build-toolhead.jpg','The finished toolhead with the v8 cover']],
+   acts:[{ids:N.cover, from:mul(F,100), at:0.4, len:2.0, kind:'fade'},
+         {ids:N.coverHoles, at:2.6, len:5.6, kind:'pulse'},
+         {ids:N.coverScrews, at:3.4, len:1.4, stagger:1.4, kind:'screw'},
+         {ids:N.chinScrew, at:8.6, len:1.6, kind:'screw'}] },
+ { n:'20', t:'Cutter clip on the end block', dur:11.5, cam:{d:[0.5,-1,0.8], r:330, t:[-112,-47,88]},
+   need:[['','Left cutter clip'],['1×','Zip tie']],
+   text:['Feed the clip over the rods a little way in from the left end block. Its hooks go over both rods from the front.','Push it along the rods until it sits hard against the end block.','Run a zip tie through the two loops on the front of the clip, top to bottom. It doesn’t go round the end block. Pull it tight and trim the tail.','To cut, the toolhead runs left and the cutter lever hits this ramp.'],
+   tip:['Klipper.','Cap the bed mesh at X225 so probing stays out of the cutter zone.'],
+   acts:[{ids:N.clip, from:add([42,0,0], mul(F,60)), to:[42,0,0], at:0.6, len:2.0, kind:'fade'},
+         {ids:N.clip, from:[42,0,0], to:[0,0,0], at:3.4, len:2.4},
+         {ids:N.tieClip, at:6.8, len:3.2, kind:'thread'}] },
+ { n:'20', t:'Zip ties on the carriage and cover', dur:11, dim:true, fade:new Set([...N.gantry, ...N.clip, ...N.tieClip]), cam:{d:[-1,0.3,0.75], r:280, t:[2,-22,92]},
+   need:[['2×','Zip tie']],
+   text:['Carriage: on the left side, push a zip tie in from the front through the slot that runs behind the round cut. It comes out toward the CPAP duct.','Bring it back around the wires in the cut and pull it tight.','Cover: run a zip tie through the band at the top of the wire chute and around the wires.','Trim both tails. That’s the last step before the test.'],
+   acts:[{ids:N.tieCar, at:0.8, len:3.6, kind:'thread'},
+         {ids:N.tieCover, at:5.4, len:3.2, kind:'thread'}] },
+ { n:'21', t:'Connect and check', dur:10, cam:{d:[0.5,-1,0.6], r:620, t:[-30,-47,86]}, travel:true,
+   need:[['','Part-cooling hose']],
+   text:['Connect the part-cooling hose to the duct’s port.','Move the toolhead by hand from end to end. Nothing should touch the end blocks except the cutter lever at the left end.'],
+   photos:[['build-vs-stock.jpg','Belt Beast next to the stock IR3 V2 toolhead']],
+   acts:[] },
+];
+let t0 = 0; STEPS.forEach(s => { s.t0 = t0; t0 += s.dur; s.focus = new Set(s.acts.flatMap(a => a.ids)); });
+const TOTAL = t0;
+const TEAR = STEPS.find(s => s.teardown), S17 = STEPS[STEPS.indexOf(TEAR) + 1], S21 = STEPS.find(s => s.travel);
+
+// ---------- three.js ----------
+const stage = $('stage');
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(2, devicePixelRatio || 1));
+renderer.outputEncoding = THREE.sRGBEncoding;
+stage.prepend(renderer.domElement);
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(30, 1, 5, 6000);
+camera.up.set(0, 0, 1);
+const controls = new THREE.OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.dampingFactor = 0.12;
+scene.add(new THREE.HemisphereLight(0xffffff, 0x8a9099, 0.85));
+const key = new THREE.DirectionalLight(0xffffff, 0.9); key.position.set(300, -400, 600); scene.add(key);
+const fill = new THREE.DirectionalLight(0xffffff, 0.35); fill.position.set(-400, 300, 100); scene.add(fill);
+const rim = new THREE.DirectionalLight(0xffffff, 0.3); rim.position.set(0, 500, -300); scene.add(rim);
+
+const actors = new Map();   // name -> {mesh, center, axis, acts:[]}
+const ORANGE = new THREE.Color(0xe2550f);
+const labelLayer = document.createElement('div'); labelLayer.id = 'labels'; stage.append(labelLayer);
+const leaders = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); leaders.id = 'leaders'; labelLayer.append(leaders);
+
+function addActs() {
+  for (const s of STEPS) for (const a of s.acts) a.ids.forEach((id, k) => {
+    const act = actors.get(id); if (!act) return;
+    act.acts.push({ start: s.t0 + a.at + (a.stagger || 0) * k, len: a.len, from: a.from, to: a.to || a.base || [0,0,0], kind: a.kind || 'move', base: a.base || [0,0,0], stepEnd: s.t0 + s.dur });
+  });
+  for (const a of actors.values()) {
+    a.acts.sort((x, y) => x.start - y.start);
+    if (LABELS[a.name]) { const el = document.createElement('div'); el.className = 'lbl'; el.textContent = LABELS[a.name]; el.hidden = true; labelLayer.append(el); a.label = el; }
+  }
+}
+
+function makeActor(name, label, g, center, opts = {}) {
+  const fastener = opts.fastener, brass = opts.brass;
+  const mat = new THREE.MeshStandardMaterial({ vertexColors: !opts.color, color: opts.color || 0xffffff, roughness: fastener || brass ? 0.35 : 0.6, metalness: brass ? 0.55 : fastener ? 0.45 : 0.05, transparent: true, side: THREE.DoubleSide });
+  const mesh = new THREE.Mesh(g, mat);
+  if (!fastener && !opts.noEdges) {
+    const edges = new THREE.LineSegments(new THREE.EdgesGeometry(g, 28), new THREE.LineBasicMaterial({ color: opts.light ? 0x4a4f55 : 0x8c939b, transparent: true, opacity: 0.55 }));
+    mesh.add(edges); mesh.userData.edges = edges;
+  }
+  mesh.visible = false; scene.add(mesh);
+  const a = { mesh, center, axis: opts.axis || null, tmax: opts.tmax || 0, acts: [], name, cover: /^FrontCover/.test(name), pulse: name === 'BladeZone' };
+  actors.set(name, a); return a;
+}
+
+function buildActor(p, buf) {
+  const pos = new Uint16Array(buf, p.p, p.nv * 3), idx = p.big ? new Uint32Array(buf, p.i, p.ni) : new Uint16Array(buf, p.i, p.ni);
+  const ci = new Uint8Array(buf, p.c, p.nv);
+  if (p.name === 'THPlugZone') p.pal = [[0.93, 0.93, 0.9]];
+  const f = new Float32Array(p.nv * 3), col = new Float32Array(p.nv * 3);
+  const pal = p.pal.map(c => new THREE.Color(c[0], c[1], c[2]).convertSRGBToLinear());
+  let cx = 0, cy = 0, cz = 0;
+  for (let i = 0; i < p.nv; i++) {
+    const x = p.min[0] + pos[i*3] * p.sc[0], y = p.min[1] + pos[i*3+1] * p.sc[1], z = p.min[2] + pos[i*3+2] * p.sc[2];
+    f[i*3] = x; f[i*3+1] = y; f[i*3+2] = z; cx += x; cy += y; cz += z;
+    const c = pal[ci[i]] || pal[0]; col[i*3] = c.r; col[i*3+1] = c.g; col[i*3+2] = c.b;
+  }
+  cx /= p.nv; cy /= p.nv; cz /= p.nv;
+  for (let i = 0; i < p.nv; i++) { f[i*3] -= cx; f[i*3+1] -= cy; f[i*3+2] -= cz; }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(f, 3));
+  g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  g.setIndex(new THREE.BufferAttribute(idx, 1));
+  g.computeVertexNormals();
+  const fastener = /^Fastener|^StockScrew/.test(p.name), brass = /insert|standoff/i.test(p.label);
+  const lum = 0.3 * p.pal[0][0] + 0.6 * p.pal[0][1] + 0.1 * p.pal[0][2];
+  // screw axis: principal direction, pointing out of the head
+  let axis = null, tmax = 0;
+  if (fastener) {
+    let m = [0,0,0,0,0,0];
+    for (let i = 0; i < p.nv; i++) { const x = f[i*3], y = f[i*3+1], z = f[i*3+2]; m[0]+=x*x; m[1]+=y*y; m[2]+=z*z; m[3]+=x*y; m[4]+=x*z; m[5]+=y*z; }
+    let v = new THREE.Vector3(1, 0.7, 0.3);
+    for (let k = 0; k < 40; k++) v = new THREE.Vector3(m[0]*v.x + m[3]*v.y + m[4]*v.z, m[3]*v.x + m[1]*v.y + m[5]*v.z, m[4]*v.x + m[5]*v.y + m[2]*v.z).normalize();
+    let tmin = 1e9, tm = -1e9; const ts = new Float32Array(p.nv);
+    for (let i = 0; i < p.nv; i++) { ts[i] = f[i*3]*v.x + f[i*3+1]*v.y + f[i*3+2]*v.z; tmin = Math.min(tmin, ts[i]); tm = Math.max(tm, ts[i]); }
+    let rmin = 0, rmax = 0;
+    for (let i = 0; i < p.nv; i++) {
+      const r = Math.hypot(f[i*3] - v.x*ts[i], f[i*3+1] - v.y*ts[i], f[i*3+2] - v.z*ts[i]);
+      if (ts[i] > tm - 0.8) rmax = Math.max(rmax, r);
+      if (ts[i] < tmin + 0.8) rmin = Math.max(rmin, r);
+    }
+    if (rmax >= rmin) { axis = v; tmax = tm; } else { axis = v.negate(); tmax = -tmin; }
+  }
+  makeActor(p.name, p.label, g, new THREE.Vector3(cx, cy, cz), { fastener, brass, light: lum > 0.5, axis, tmax, noEdges: p.name === 'BladeZone' });
+}
+
+// corner bosses cut off the fan: one slab under each fan screw head
+// heat-set iron: presses each insert in, stops at flush, lifts off
+let iron = null;
+function buildIron() {
+  iron = new THREE.Group();
+  const metal = new THREE.MeshStandardMaterial({ color: 0xb8bcc2, metalness: 0.7, roughness: 0.3, transparent: true });
+  const grip = new THREE.MeshStandardMaterial({ color: 0x2a2d31, roughness: 0.7, transparent: true });
+  const ring = new THREE.MeshStandardMaterial({ color: 0xe2550f, roughness: 0.5, transparent: true });
+  const part = (g, m, y) => { const o = new THREE.Mesh(g, m); o.position.y = y; iron.add(o); };
+  part(new THREE.CylinderGeometry(2.2, 0.9, 6, 24), metal, 3);       // tip, origin at its end (Y up)
+  part(new THREE.CylinderGeometry(2.2, 2.2, 26, 24), metal, 19);
+  part(new THREE.CylinderGeometry(3.4, 3.4, 3, 24), ring, 33.5);
+  part(new THREE.CylinderGeometry(5.2, 4.2, 42, 24), grip, 56);
+  iron.visible = false; scene.add(iron);
+  // every insert finishes exactly flush: find the face around its hole and set its top level with it
+  const carA = actors.get(N.carriage[0]), car = carA.mesh, rc = new THREE.Raycaster(), o = new THREE.Vector3();
+  car.position.copy(carA.center); car.updateMatrixWorld();
+  for (const a of actors.values()) {
+    const c = a.acts[0]; if (!c || c.kind !== 'insert') continue;
+    const dir = new THREE.Vector3(...c.from).sub(new THREE.Vector3(...c.to)).normalize(), pa = a.mesh.geometry.attributes.position.array, v = new THREE.Vector3();
+    const hostA = actors.get(a.insOn || N.carriage[0]), host = hostA.mesh; host.position.copy(hostA.center); host.updateMatrixWorld();
+    let top = -1e9, r = 0;
+    for (let i = 0; i < pa.length; i += 3) {
+      v.set(pa[i], pa[i+1], pa[i+2]); const ax = v.dot(dir);
+      top = Math.max(top, ax); r = Math.max(r, Math.sqrt(Math.max(0, v.lengthSq() - ax * ax)));
+    }
+    const p1 = new THREE.Vector3().crossVectors(dir, Math.abs(dir.z) < 0.9 ? new THREE.Vector3(0, 0, 1) : new THREE.Vector3(1, 0, 0)).normalize(), p2 = new THREE.Vector3().crossVectors(dir, p1);
+    const levels = [];
+    for (let k = 0; k < 8; k++) {
+      const ang = k * Math.PI / 4;
+      o.copy(a.center).addScaledVector(p1, Math.cos(ang) * (r + 1.2)).addScaledVector(p2, Math.sin(ang) * (r + 1.2)).addScaledVector(dir, 60);
+      rc.set(o, dir.clone().negate()); const h = rc.intersectObject(host, false)[0];
+      if (h) levels.push(h.point.dot(dir));
+    }
+    if (levels.length) {
+      levels.sort((x, y) => x - y); const face = levels[Math.floor(levels.length / 2)];   // the face most of the ring sits on
+      a.center.addScaledVector(dir, face - (a.center.dot(dir) + top));
+    }
+    a.dir = dir; a.top = top;
+  }
+}
+const yAxis = new THREE.Vector3(0, 1, 0), tipP = new THREE.Vector3();
+function placeIron(T, w, h) {
+  if (!iron) return;
+  let best = null;
+  for (const a of actors.values()) {
+    const c = a.acts[0]; if (!a.dir || T < c.start || T > c.start + c.len + 0.8) continue;
+    if (!best || c.start > best.acts[0].start) best = a;
+  }
+  iron.visible = !!best;
+  if (!best) return null;
+  const c = best.acts[0], p = (T - c.start) / c.len, lift = p > 1 ? ease((T - c.start - c.len) / 0.8) : 0;
+  tipP.copy(best.mesh.position).addScaledVector(best.dir, best.top + lift * 30);
+  iron.position.copy(tipP); iron.quaternion.setFromUnitVectors(yAxis, best.dir);
+  const op = p < 0.15 ? p / 0.15 : 1 - lift;
+  iron.children.forEach(m => { m.material.opacity = op; });
+  // where the iron sits on screen, so the tags can keep clear of it
+  const sp = d => { wp.copy(tipP).addScaledVector(best.dir, d).project(camera); return [(wp.x + 1) / 2 * w, (1 - wp.y) / 2 * h]; };
+  const a0 = sp(0), a1 = sp(98), ys = [0, 30, 60, 98].map(d => sp(d)[1]);
+  wp.copy(tipP).addScaledVector(best.dir, 56).add(new THREE.Vector3(0, 0, 5.2).applyQuaternion(camera.quaternion)).project(camera);
+  const m = sp(56), rad = Math.hypot((wp.x + 1) / 2 * w - m[0], (1 - wp.y) / 2 * h - m[1]);
+  return { y0: Math.min(...ys) - 24, y1: Math.max(...ys) + 24, a0, a1, rad, op };
+}
+
+// The CAD has the 4 fan screws backwards (heads inside the pocket). Turn them round so they go in from
+// outside: head on the trimmed corner, its top level with the fan's outer face, shank into the pocket inserts.
+function flipFanScrews() {
+  const fan = actors.get(N.fan[0]); if (!fan) return;
+  const fp = fan.mesh.geometry.attributes.position.array; let outer = -1e9;
+  for (let i = 0; i < fp.length; i += 3) outer = Math.max(outer, fan.center.x + fp[i]);
+  for (const id of N.fanScrews) {
+    const s = actors.get(id); if (!s || s.axis.x > 0) continue;
+    const g = s.mesh.geometry, pa = g.attributes.position.array, ix = g.index.array;
+    for (let i = 0; i < pa.length; i += 3) pa[i] = -pa[i];
+    for (let i = 0; i < ix.length; i += 3) { const t = ix[i + 1]; ix[i + 1] = ix[i + 2]; ix[i + 2] = t; }
+    g.attributes.position.needsUpdate = true; g.index.needsUpdate = true; g.computeVertexNormals(); g.computeBoundingSphere();
+    s.axis.x = -s.axis.x;
+    s.center.x = outer - s.tmax;
+  }
+}
+
+// parts the CAD doesn't have: the PTFE in the bracket's drop tube, and the ALPS board's insert and screw
+function buildBracketExtras() {
+  const Y = new THREE.Vector3(0, 1, 0), u = new THREE.Vector3(...U), f = new THREE.Vector3(...F), p0 = new THREE.Vector3(...P0);
+  const along = (g, dir) => g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(Y, dir));
+  // PTFE: fills the 4.2 mm bore of the drop tube (t = 6.25 to 16 on the filament axis) and stands 1 mm proud of its bottom
+  const t0 = 5.25, t1 = 16;
+  makeActor('BracketPTFE', 'PTFE', along(new THREE.CylinderGeometry(2, 2, t1 - t0, 28), u), p0.clone().addScaledVector(u, (t0 + t1) / 2), { color: 0xf3f1ea, light: true });
+  // M2.5 insert: 4 mm long, opening at the boss face
+  const ring = new THREE.Shape(); ring.absarc(0, 0, 1.8, 0, Math.PI * 2);
+  const hole = new THREE.Path(); hole.absarc(0, 0, 1.15, 0, Math.PI * 2, true); ring.holes.push(hole);
+  const ig = new THREE.ExtrudeGeometry(ring, { depth: 4, bevelEnabled: false, curveSegments: 20 }); ig.translate(0, 0, -4);
+  ig.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), f));
+  const at = new THREE.Vector3(...ALPS_AT);
+  const ins = makeActor('InsAlps', 'M2.5 insert', ig, at.clone(), { color: 0xc9a24a, brass: true });
+  ins.insOn = N.bracket[0];
+  // M2.5 x 6 button screw: head on the board's front face, shank through into the insert
+  const board = actors.get(N.alps[0]); let face = at.dot(f) + 1.6;
+  if (board) { const pa = board.mesh.geometry.attributes.position.array, v = new THREE.Vector3();
+    let best = -1e9; for (let i = 0; i < pa.length; i += 3) { v.set(pa[i], pa[i+1], pa[i+2]).add(board.center); const d = v.clone().sub(at); const h = d.dot(f); if (Math.sqrt(Math.max(0, d.lengthSq() - h * h)) < 3) best = Math.max(best, v.dot(f)); }
+    if (best > -1e9) face = best; }
+  const head = along(new THREE.CylinderGeometry(2.25, 2.25, 1.6, 24), Y).translate(0, 0.8, 0);
+  const shank = new THREE.CylinderGeometry(1.25, 1.25, 6, 18).translate(0, -3, 0);
+  const sg = mergeGeoms([head, shank]); along(sg, f);
+  const sc = at.clone().addScaledVector(f, face - at.dot(f));
+  makeActor('AlpsScrew', 'M2.5 x 6', sg, sc, { color: 0x2b2e33, fastener: true, axis: f.clone(), tmax: 1.6 });
+}
+function mergeGeoms(list) {
+  const pos = [], idx = []; let off = 0;
+  for (const g0 of list) { const g = g0.index ? g0 : g0; const p = g.attributes.position.array; for (const x of p) pos.push(x); for (const i of g.index.array) idx.push(i + off); off += p.length / 3; }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals(); return g;
+}
+
+// Fan trim: cut the 4 corner bosses 2.5 mm down from the outside face, leaving the round rim round the blades at full height.
+// Both the trimmed fan and the cut-off pieces come from the fan's own mesh: split the triangles finely along the rim,
+// then move the outside-face corner points down to the cut (the fan) or the rest up to it (the pieces).
+const FAN_RIM = 12.5, FAN_CUT = 2.5;
+// ---------- front cover screws, and where they go ----------
+// Measured from the CAD: the cover's front face is at F 132.78; holes A and B are its two top holes,
+// C is over the 13 mm brass standoff (its top at F 130.38). A and B screw into the stock carriage block (top at F 106.78).
+// The M3 x 10 drops down the chin tube onto a 3 mm pad (F 98.78) and into the middle front-face insert.
+function buildCoverScrews() {
+  const X = new THREE.Vector3(1,0,0), Y = new THREE.Vector3(0,1,0), uu = new THREE.Vector3(...U), f = new THREE.Vector3(...F);
+  const along = (g, dir) => g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(Y, dir));
+  const at = (x, u, fl) => X.clone().multiplyScalar(x).addScaledVector(uu, u).addScaledVector(f, fl);
+  const holes = [[2.19, 39.08], [35.61, 38.74], [19.06, 16.71]], post = [106.86, 106.86, 130.46];
+  const disc = () => along(new THREE.CylinderGeometry(2.6, 2.6, 0.25, 32), f);
+  holes.forEach(([x, u], i) => {
+    for (const [name, fl] of [[N.holes[i], post[i]], [N.coverHoles[i], 132.9]]) {
+      const m = makeActor(name, LABELS[name], disc(), at(x, u, fl), { color: 0xe2550f, noEdges: true });
+      m.pulse = true; Object.assign(m.mesh.material, { polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 });
+    }
+    // countersunk M2.5 x 25, head flush with the cover face
+    const head = along(new THREE.CylinderGeometry(2.4, 1.25, 1.5, 24), Y).translate(0, -0.75, 0);
+    const shank = new THREE.CylinderGeometry(1.25, 1.25, 23.5, 18).translate(0, -1.5 - 11.75, 0);
+    const g = mergeGeoms([head, shank]); along(g, f);
+    makeActor(N.coverScrews[i], LABELS[N.coverScrews[i]], g, at(x, u, 132.78), { color: 0x2b2e33, fastener: true, axis: f.clone(), tmax: 0 });
+  });
+  // M3 x 10 socket head down the chin tube
+  const head = new THREE.CylinderGeometry(2.75, 2.75, 3, 24).translate(0, 1.5, 0);
+  const shank = new THREE.CylinderGeometry(1.5, 1.5, 10, 18).translate(0, -5, 0);
+  const g = mergeGeoms([head, shank]); along(g, f);
+  makeActor(N.chinScrew[0], 'M3 × 10', g, at(18.69, -21.76, 98.78), { color: 0x2b2e33, fastener: true, axis: f.clone(), tmax: 3 });
+}
+
+// ---------- zip ties ----------
+// A strap (w wide, th thick) along a path whose loop lies in a plane with normal pn, then a head and a short tail.
+// Triangles run in path order, so revealing them in order threads the tie.
+function strapGeom(path, pn, w, th, head, tail) {
+  const pos = [], quad = (a, b, c, d) => pos.push(...a, ...b, ...c, ...a, ...c, ...d);
+  const sec = path.map((p, i) => {
+    const t = path[Math.min(i + 1, path.length - 1)].clone().sub(path[Math.max(i - 1, 0)]).normalize();
+    const side = t.clone().cross(pn).normalize(), wv = pn.clone().multiplyScalar(w / 2), sv = side.multiplyScalar(th / 2);
+    return [[1,1],[-1,1],[-1,-1],[1,-1]].map(([a, b]) => p.clone().addScaledVector(wv, a).addScaledVector(sv, b).toArray());
+  });
+  const box = (c, ax, ay, az) => {   // centre and three half-axes
+    const v = [[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]].map(([a, b, d]) => c.clone().addScaledVector(ax, a).addScaledVector(ay, b).addScaledVector(az, d).toArray());
+    for (const [a, b, c2, d] of [[0,1,2,3],[4,7,6,5],[0,4,5,1],[1,5,6,2],[2,6,7,3],[3,7,4,0]]) quad(v[a], v[b], v[c2], v[d]);
+  };
+  if (head) box(...head);
+  for (let i = 0; i + 1 < sec.length; i++) for (let k = 0; k < 4; k++) quad(sec[i][k], sec[i+1][k], sec[i+1][(k+1)%4], sec[i][(k+1)%4]);
+  if (tail) box(...tail);
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.computeVertexNormals();
+  return g;
+}
+function resample(pts, step) {   // even spacing along a polyline
+  const out = [pts[0].clone()]; let carry = 0;
+  for (let i = 0; i + 1 < pts.length; i++) {
+    const a = pts[i], b = pts[i + 1], L = a.distanceTo(b); let d = step - carry;
+    while (d <= L) { out.push(a.clone().lerp(b, d / L)); d += step; }
+    carry = L - (d - step);
+  }
+  out.push(pts[pts.length - 1].clone()); return out;
+}
+function tieActor(name, path, pn, w, th, head, tail) {
+  const g = strapGeom(path, pn, w, th, head, tail);
+  const c = (head ? head[0] : path[0]).clone(); g.translate(-c.x, -c.y, -c.z);   // anchored at the head, so its tag points there
+  const a = makeActor(name, 'Zip tie', g, c, { color: name === 'TieCover' ? 0x1d1f22 : 0xece9df, noEdges: true });   // black shows on the pale cover
+  a.triCount = g.attributes.position.count / 3;
+  Object.assign(a.mesh.material, { roughness: 0.75, metalness: 0 });
+  return a;
+}
+// where a part's surface crosses a plane, as points in the plane's (e1, e2) coordinates
+function sliceOf(name, o, n, e1, e2) {
+  const a = actors.get(name); if (!a) return [];
+  const g = a.mesh.geometry, pa = g.attributes.position.array, ix = g.index ? g.index.array : null, nt = (ix ? ix.length : pa.length / 3) / 3;
+  const V = [new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()], d0 = n.dot(o), out = [];
+  for (let t = 0; t < nt; t++) {
+    for (let k = 0; k < 3; k++) V[k].fromArray(pa, (ix ? ix[t*3+k] : t*3+k) * 3).add(a.center);
+    const sd = V.map(v => n.dot(v) - d0);
+    for (let k = 0; k < 3; k++) { const j = (k + 1) % 3; if ((sd[k] > 0) !== (sd[j] > 0)) { const p = V[k].clone().lerp(V[j], sd[k] / (sd[k] - sd[j])).sub(o); out.push([p.dot(e1), p.dot(e2)]); } }
+  }
+  return out;
+}
+function hull2(pts) {   // convex hull, counter-clockwise
+  const P = pts.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]), cr = (o, a, b) => (a[0]-o[0])*(b[1]-o[1]) - (a[1]-o[1])*(b[0]-o[0]);
+  const lo = [], up = [];
+  for (const p of P) { while (lo.length > 1 && cr(lo[lo.length-2], lo[lo.length-1], p) <= 0) lo.pop(); lo.push(p); }
+  for (const p of P.reverse()) { while (up.length > 1 && cr(up[up.length-2], up[up.length-1], p) <= 0) up.pop(); up.push(p); }
+  return lo.slice(0, -1).concat(up.slice(0, -1));
+}
+function buildTies() {
+  const V3 = (...a) => new THREE.Vector3(...a), X = V3(1,0,0), Y = V3(0,1,0), Z = V3(0,0,1), uu = V3(...U), ff = V3(...F);
+  // 1. Cutter clip: through the two loops on its front face, top to bottom (not round the block)
+  {
+    const o = V3(-139.65, -47, 106), uv = V3(0, 1, 1).normalize(), fv = V3(0, -1, 1).normalize();
+    const pts = [...sliceOf(N.gantry[1], o, X, uv, fv), ...sliceOf(N.clip[0], o, X, uv, fv)];
+    const inLoop = u => (u > 2.6 && u < 6.4) || (u > -34.4 && u < -29.6);
+    const front = u => { let m = -1e9; for (const [pu, pf] of pts) if (Math.abs(pu - u) < 0.5 && !(inLoop(pu) && pf > 6)) m = Math.max(m, pf); return m; };
+    const path = [];
+    for (let u = 7.5; u >= -36; u -= 0.6) { const f = inLoop(u) ? 5.4 : Math.max(5.4, front(u) + 0.55); path.push(o.clone().addScaledVector(uv, u).addScaledVector(fv, f)); }
+    const h = path[0];
+    tieActor('TieClip', path, X, 3.4, 0.9,
+      [h.clone().addScaledVector(uv, 1.6).addScaledVector(fv, 0.4), uv.clone().multiplyScalar(2.2), X.clone().multiplyScalar(2.3), fv.clone().multiplyScalar(1.5)],
+      null);
+  }
+  // 2. Carriage, left side: in from the front, through the slot behind the round cut, out toward the CPAP duct, round the wires and back to the head
+  {
+    const c0 = V3(-5.75, -17.71, 54.73), R = 5.75, at = th => c0.clone().addScaledVector(X, R * Math.cos(th)).addScaledVector(ff, R * Math.sin(th));
+    const d2r = Math.PI / 180, path = [];
+    for (let d = 113; d >= 113 - 360; d -= 4) path.push(at(d * d2r));
+    const h = at(113 * d2r), rad = h.clone().sub(c0).normalize(), tng = path[1].clone().sub(path[0]).normalize();
+    tieActor('TieCarriage', path, uu, 2.6, 0.9,
+      [h.clone().addScaledVector(rad, 1.5), tng.clone().multiplyScalar(2.3), uu.clone().multiplyScalar(1.9), rad.clone().multiplyScalar(1.5)],
+      [h.clone().addScaledVector(rad, 6.5), rad.clone().multiplyScalar(4), uu.clone().multiplyScalar(1.3), tng.clone().multiplyScalar(0.45)]);
+  }
+  // 3. Front cover: through the arched band at the top of the wire chute, then under the wires
+  {
+    const y = -22.5, P = (x, z) => V3(x, y, z), L = -4.7, Rr = 11.7, top = 144.85, bot = 129.6, r = 3;
+    const pts = [P(3.5, bot), P(L + r, bot)];
+    const arc = (cx, cz, a0, a1) => { for (let k = 1; k <= 8; k++) { const a = a0 + (a1 - a0) * k / 8; pts.push(P(cx + r * Math.cos(a), cz + r * Math.sin(a))); } };
+    arc(L + r, bot + r, -Math.PI / 2, -Math.PI); pts.push(P(L, top - r)); arc(L + r, top - r, Math.PI, Math.PI / 2);
+    pts.push(P(Rr - r, top)); arc(Rr - r, top - r, Math.PI / 2, 0); pts.push(P(Rr, bot + r)); arc(Rr - r, bot + r, 0, -Math.PI / 2); pts.push(P(3.5, bot));
+    const path = resample(pts, 0.7), h = path[0];
+    tieActor('TieCover', path, Y, 3.6, 1.0,
+      [h.clone().add(V3(0, 0, -0.2)), V3(2.4, 0, 0), V3(0, 2.4, 0), V3(0, 0, 1.3)],
+      [h.clone().add(V3(0, -5, 0.4)), V3(0, 3.6, 0), V3(1.8, 0, 0), V3(0, 0, 0.45)]);
+  }
+}
+
+// blade clearance: the carriage's own pocket under the cutter blade (its floor at the PTFE cut level, and its short walls)
+function buildBladeFace() {
+  const zone = actors.get(N.blade[0]), car = actors.get(N.carriage[0]); if (!zone || !car) return;
+  const g = car.mesh.geometry, pa = g.attributes.position.array, ix = g.index ? g.index.array : null, nt = (ix ? ix.length : pa.length / 3) / 3;
+  const p0 = new THREE.Vector3(...P0), u = new THREE.Vector3(...U), A = new THREE.Vector3(), B = new THREE.Vector3(), C = new THREE.Vector3(), n = new THREE.Vector3();
+  const tOf = v => v.clone().sub(p0).dot(u), rOf = v => { const m = v.clone().sub(p0), t = m.dot(u); return Math.sqrt(Math.max(0, m.lengthSq() - t * t)); };
+  // the whole floor face: grow from the triangles at the PTFE hole across every connected triangle at the same level
+  const key = v => v.toArray().map(x => Math.round(x * 50)).join(','), tri = [];
+  for (let t = 0; t < nt; t++) {
+    const ia = ix ? ix[t*3] : t*3, ib = ix ? ix[t*3+1] : t*3+1, ic = ix ? ix[t*3+2] : t*3+2;
+    A.fromArray(pa, ia*3).add(car.center); B.fromArray(pa, ib*3).add(car.center); C.fromArray(pa, ic*3).add(car.center);
+    n.subVectors(B, A).cross(C.clone().sub(A)); if (n.length() < 1e-6) continue; n.normalize();
+    const vs = [A.clone(), B.clone(), C.clone()], ts = vs.map(tOf), nu = Math.abs(n.dot(u));
+    const kind = nu > 0.98 && ts.every(x => Math.abs(x - 0.75) < 0.1) ? 'floor' : nu < 0.2 && ts.every(x => x > 0.7 && x < 1.3) ? 'wall' : null;
+    if (kind) tri.push({ vs, n: n.clone(), kind, keys: vs.map(key), r: rOf(vs[0].clone().add(vs[1]).add(vs[2]).divideScalar(3)) });
+  }
+  const byKey = new Map(); tri.forEach((o, i) => { if (o.kind === 'floor') o.keys.forEach(k => (byKey.get(k) || byKey.set(k, []).get(k)).push(i)); });
+  const inFloor = new Set(), q = tri.map((o, i) => i).filter(i => tri[i].kind === 'floor' && tri[i].r < 8);
+  q.forEach(i => inFloor.add(i));
+  while (q.length) { const i = q.pop(); for (const k of tri[i].keys) for (const j of byKey.get(k) || []) if (!inFloor.has(j)) { inFloor.add(j); q.push(j); } }
+  const edge = new Set(); inFloor.forEach(i => tri[i].keys.forEach(k => edge.add(k)));
+  const walls = new Set(); let grew = true;   // walls touching the floor's outline, and walls touching those
+  while (grew) { grew = false; tri.forEach((o, i) => { if (o.kind === 'wall' && !walls.has(i) && o.keys.some(k => edge.has(k))) { walls.add(i); o.keys.forEach(k => edge.add(k)); grew = true; } }); }
+  const pos = [];
+  for (const i of [...inFloor, ...walls]) for (const v of tri[i].vs) { const w = v.clone().addScaledVector(u, tri[i].kind === 'floor' ? 0.05 : 0).sub(zone.center); pos.push(w.x, w.y, w.z); }
+  if (!pos.length) return;
+  const fg = new THREE.BufferGeometry(); fg.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); fg.computeVertexNormals();
+  zone.mesh.geometry = fg;
+  Object.assign(zone.mesh.material, { vertexColors: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 });
+  zone.mesh.material.color.set(0xe2550f); zone.mesh.material.needsUpdate = true;
+}
+
+function buildChips() {
+  const fan = actors.get(N.fan[0]); if (!fan) return;
+  const g0 = fan.mesh.geometry.index ? fan.mesh.geometry.toNonIndexed() : fan.mesh.geometry;
+  const P = Array.from(g0.attributes.position.array), Cl = Array.from(g0.attributes.color.array);
+  let outer = -1e9, cy = 0, cz = 0, n = P.length / 3, ymin = 1e9, ymax = -1e9, zmin = 1e9, zmax = -1e9;
+  for (let i = 0; i < n; i++) { outer = Math.max(outer, P[i*3]); ymin = Math.min(ymin, P[i*3+1]); ymax = Math.max(ymax, P[i*3+1]); zmin = Math.min(zmin, P[i*3+2]); zmax = Math.max(zmax, P[i*3+2]); }
+  cy = (ymin + ymax) / 2; cz = (zmin + zmax) / 2;
+  const cut = outer - FAN_CUT, corner = (y, z) => Math.hypot(y - cy, z - cz) > FAN_RIM;
+  // split triangles whose edges cross the rim, until the pieces are small
+  let tris = []; for (let i = 0; i < n; i += 3) tris.push([0, 1, 2].map(k => ({ p: P.slice((i+k)*3, (i+k)*3 + 3), c: Cl.slice((i+k)*3, (i+k)*3 + 3) })));
+  const mid = (a, b) => ({ p: a.p.map((v, j) => (v + b.p[j]) / 2), c: a.c.map((v, j) => (v + b.c[j]) / 2) });
+  for (let lvl = 0; lvl < 7; lvl++) {
+    const next = [];
+    for (const t of tris) {
+      const cls = t.map(v => corner(v.p[1], v.p[2])), len = Math.max(...[0, 1, 2].map(k => Math.hypot(t[k].p[1] - t[(k+1)%3].p[1], t[k].p[2] - t[(k+1)%3].p[2])));
+      const top = t.some(v => v.p[0] > cut);
+      if (top && len > 0.25 && (cls[0] !== cls[1] || cls[1] !== cls[2] || len > 3)) {
+        const [a, b, c] = t, ab = mid(a, b), bc = mid(b, c), ca = mid(c, a);
+        next.push([a, ab, ca], [ab, b, bc], [ca, bc, c], [ab, bc, ca]);
+      } else next.push(t);
+    }
+    tris = next;
+  }
+  const build = (list, map) => {
+    const pos = [], col = [];
+    for (const t of list) {
+      const q = t.map(v => map(v)); if (q.some(v => !v)) continue;
+      const e1 = [0, 1, 2].map(j => q[1][j] - q[0][j]), e2 = [0, 1, 2].map(j => q[2][j] - q[0][j]);
+      const cr = [e1[1]*e2[2] - e1[2]*e2[1], e1[2]*e2[0] - e1[0]*e2[2], e1[0]*e2[1] - e1[1]*e2[0]];
+      if (Math.hypot(...cr) < 1e-5) continue;              // squashed flat: drop
+      q.forEach((v, k) => { pos.push(...v); col.push(...t[k].c); });
+    }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.computeVertexNormals(); return g;
+  };
+  // trimmed fan: corner points above the cut come down to it
+  const trim = build(tris, v => [corner(v.p[1], v.p[2]) ? Math.min(v.p[0], cut) : v.p[0], v.p[1], v.p[2]]);
+  fan.geomFull = fan.mesh.geometry; fan.geomTrim = trim;
+  // the cut-off pieces: everything moved up to at least the cut; triangles wholly inside the rim are not part of them
+  N.fanScrews.forEach((id, k) => {
+    const s = actors.get(id); if (!s) return;
+    const sy = s.center.y - fan.center.y - cy, sz = s.center.z - fan.center.z - cz, ang = Math.atan2(sz, sy);
+    const mine = tris.filter(t => {
+      if (!t.some(v => corner(v.p[1], v.p[2]))) return false;
+      const my = t.reduce((a, v) => a + v.p[1], 0) / 3 - cy, mz = t.reduce((a, v) => a + v.p[2], 0) / 3 - cz;
+      const d = Math.atan2(mz, my) - ang; return Math.abs(Math.atan2(Math.sin(d), Math.cos(d))) < Math.PI / 4;
+    });
+    const g = build(mine, v => [corner(v.p[1], v.p[2]) ? Math.max(v.p[0], cut) : cut, v.p[1], v.p[2]]);
+    g.computeBoundingBox(); const c = g.boundingBox.getCenter(new THREE.Vector3()); g.translate(-c.x, -c.y, -c.z);
+    const a = makeActor('Chip' + k, 'fan corner', g, c.add(fan.center), { color: 0xe2550f, noEdges: true });
+    a.mesh.material.polygonOffset = true; a.mesh.material.polygonOffsetFactor = -1; a.mesh.material.polygonOffsetUnits = -2;
+  });
+}
+
+// ---------- evaluation (pure function of time) ----------
+const ease = x => x <= 0 ? 0 : x >= 1 ? 1 : x < 0.5 ? 4*x*x*x : 1 - (-2*x + 2) ** 3 / 2;
+const lerp3 = (a, b, t) => [a[0] + (b[0]-a[0])*t, a[1] + (b[1]-a[1])*t, a[2] + (b[2]-a[2])*t];
+function benchOffset(T) {
+  const a = TEAR.t0 + 0.2, b = a + 2.0, c = S17.t0 + 0.3, d = c + 2.3;
+  const k = T < a ? 0 : T < b ? ease((T - a) / 2.0) : T < c ? 1 : T < d ? 1 - ease((T - c) / 2.3) : 0;
+  return mul(BENCH, k);
+}
+function travelX(T) {
+  const s = S21.t0, go = s + 1.2, hold = go + 2.2, back = hold + 0.8, end = back + 2.4;
+  if (T < go || T > end) return 0;
+  if (T < hold) return -92 * ease((T - go) / 2.2);
+  if (T < back) return -92;
+  return -92 * (1 - ease((T - back) / 2.4));
+}
+function dimAt(T, s) {
+  if (!s.dim) return 0;
+  const l = T - s.t0, r = s.t0 + s.dur - T;
+  return Math.min(1, l / 0.8, r / 0.8);
+}
+const q = new THREE.Quaternion(), wp = new THREE.Vector3(), focus = new Set(ON_BRACKET);
+function apply(T, s, dry) {
+  const plan = dry ? null : planTags(T);      // before positioning: planning moves the parts to sample times
+  const bench = benchOffset(T), tx = travelX(T), dim = dimAt(T, s);
+  const fanA = actors.get(N.fan[0]);
+  if (fanA?.geomTrim) {                        // the fan is cut when the trim pieces come off
+    const cutT = actors.get(N.chips[0])?.acts.find(x => x.kind === 'out')?.start ?? Infinity, trimmed = T >= cutT;
+    fanA.mesh.geometry = trimmed ? fanA.geomTrim : fanA.geomFull;
+    if (fanA.mesh.userData.edges) fanA.mesh.userData.edges.visible = !trimmed;   // the split mesh would outline every small triangle
+  }
+  const w = stage.clientWidth, h = stage.clientHeight, shown = [];
+  for (const a of actors.values()) {
+    const m = a.mesh, acts = a.acts;
+    if (a.label) a.label.hidden = true;
+    if (!acts.length || T < acts[0].start) { m.visible = false; continue; }
+    let cur = acts[0]; for (const x of acts) if (x.start <= T) cur = x;
+    const p = Math.min(1, (T - cur.start) / cur.len), e = cur.kind === 'insert' ? 1 - (1 - p) ** 3 : ease(p);   // inserts slow down into flush
+    let off, op = 1;
+    m.quaternion.identity();
+    if (cur.kind === 'pulse') {
+      if (p >= 1) { m.visible = false; continue; }
+      off = cur.to; op = 0.35 + 0.35 * Math.sin((T - cur.start) * 6);
+    } else if (cur.kind === 'screw') {
+      const out = a.axis.clone().multiplyScalar(26 * (1 - e));
+      off = [cur.base[0] + out.x, cur.base[1] + out.y, cur.base[2] + out.z];
+      m.quaternion.copy(q.setFromAxisAngle(a.axis, -(1 - e) * Math.PI * 6));
+      op = Math.min(1, p * 4);
+    } else if (cur.kind === 'thread') {
+      off = cur.to; m.geometry.setDrawRange(0, Math.max(1, Math.floor(e * a.triCount)) * 3);
+    } else if (cur.kind === 'out') {
+      if (p >= 1) { m.visible = false; continue; }
+      off = lerp3(cur.from, cur.to, e); op = 1 - e;
+    } else {
+      off = lerp3(cur.from || cur.to, cur.to, e);
+      if (cur.kind === 'fade') op = Math.min(1, p * 2.2);
+    }
+    if (!ONBLOCK.has(a.name)) off = [off[0] + bench[0], off[1] + bench[1], off[2] + bench[2]];
+    if (!STATIC.has(a.name)) off[0] += tx;
+    m.visible = true;
+    m.position.set(a.center.x + off[0], a.center.y + off[1], a.center.z + off[2]);
+    const faded = s.fade ? s.fade.has(a.name) : !focus.has(a.name);   // a step can name what it fades; the bracket steps fade all but the bracket
+    const target = (a.cover ? 0.9 : 1) * (dim && faded ? 1 - 0.85 * dim : 1);
+    m.material.opacity = op * target;
+    m.material.depthWrite = op * target > 0.95;
+    if (m.userData.edges) m.userData.edges.material.opacity = 0.55 * op * target;
+    const since = T - (cur.start + cur.len);
+    const glow = a.pulse ? 0.6 : p < 1 ? 0.45 : Math.max(0, 0.45 * (1 - since / 0.9));
+    m.material.emissive.copy(ORANGE).multiplyScalar(glow);
+    // label while it goes in, and a moment after
+    if (!dry && a.label && ((cur === acts[0] && (p < 1 || since < 1.6 || (cur.kind === 'insert' && T < cur.stepEnd))) || cur.kind === 'pulse')) {
+      wp.copy(m.position).project(camera);
+      if (wp.z < 1) shown.push({ el: a.label, x: (wp.x + 1) / 2 * w, y: (1 - wp.y) / 2 * h });
+    }
+  }
+  if (dry) return;
+  const ironBox = placeIron(T, w, h);
+  layoutTags(shown, plan, ironBox);
+}
+
+// part tags: a column down the left side of the stage, each with a thin leader line to its part
+// ---------- stationary tags ----------
+// For each camera key, find where the model (and the iron's path) sits on screen, then park each tag
+// in open space near the parts it points at. Tags stay put until the camera key changes, you orbit, or the window resizes.
+const CELL = 14; let tagGen = 0, tagKey = '', tagPlan = new Map();
+const tmpM = new THREE.Matrix4(), tmpV = new THREE.Vector3();
+function labelWins(a) {
+  const out = [], c = a.acts[0]; if (!c) return out;
+  out.push([c.start, c.kind === 'insert' ? c.stepEnd : c.start + c.len + 1.6]);
+  for (const x of a.acts) if (x.kind === 'pulse') out.push([x.start, x.start + x.len]);
+  return out;
+}
+function planTags(T) {
+  const k = keyAt(T), key = k + '|' + tagGen;
+  if (key === tagKey) return tagPlan;
+  const t0 = KEYS[k].time, t1 = k + 1 < KEYS.length ? KEYS[k + 1].time : TOTAL;
+  const w = stage.clientWidth, h = stage.clientHeight, gw = Math.ceil(w / CELL), gh = Math.ceil(h / CELL);
+  const occ = new Uint8Array(gw * gh), mark = (cx, cy) => { if (cx >= 0 && cy >= 0 && cx < gw && cy < gh) occ[cy * gw + cx] = 1; };
+  const save = { p: camera.position.clone(), q: camera.quaternion.clone() };
+  const setCam = t => { if (!userCam) { const c = camAt(t); camera.position.copy(c.pos); camera.lookAt(c.t); } camera.updateMatrixWorld(); };
+  const scr = v => { v.project(camera); return [(v.x + 1) / 2 * w, (1 - v.y) / 2 * h, v.z]; };
+
+  // which tags show in this camera key, and when each part is in place
+  const items = [];
+  for (const a of actors.values()) {
+    if (!a.label) continue;
+    const win = labelWins(a).find(([x0, x1]) => x0 < t1 && x1 > t0 + 1.5); if (!win) continue;   // a tag left over from the last key just goes
+    const c = a.acts[0], done = win[0] === c.start ? c.start + c.len : (win[0] + win[1]) / 2;
+    items.push({ a, text: a.label.textContent, ta: Math.min(t1 - 0.05, Math.max(t0 + 1.5, done, t0)) });
+  }
+  let times = [...new Set([...items.map(i => Math.round(i.ta * 4) / 4), Math.round((t1 - 0.05) * 4) / 4])].sort((x, y) => x - y);
+  if (times.length > 6) times = Array.from({ length: 6 }, (_, j) => times[Math.round(j * (times.length - 1) / 5)]);
+
+  const pts = new Map();
+  for (const t of times) {
+    apply(t, STEPS[stepAt(t)], true); setCam(t);
+    for (const a of actors.values()) {
+      const m = a.mesh; if (!m.visible || m.material.opacity < 0.05) continue;
+      m.updateMatrixWorld(); tmpM.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse).multiply(m.matrixWorld);
+      const e = tmpM.elements, pa = m.geometry.attributes.position.array, nv = pa.length / 3, sx = new Float32Array(nv), sy = new Float32Array(nv), ok = new Uint8Array(nv);
+      for (let i = 0; i < nv; i++) {
+        const x = pa[i*3], y = pa[i*3+1], z = pa[i*3+2], ww = e[3]*x + e[7]*y + e[11]*z + e[15];
+        if (ww <= 0) continue; ok[i] = 1;
+        sx[i] = ((e[0]*x + e[4]*y + e[8]*z + e[12]) / ww + 1) / 2 * w / CELL; sy[i] = (1 - (e[1]*x + e[5]*y + e[9]*z + e[13]) / ww) / 2 * h / CELL;
+      }
+      const idx = m.geometry.index ? m.geometry.index.array : null, ni = idx ? idx.length : nv;
+      for (let i = 0; i < ni; i += 3) {
+        const A = idx ? idx[i] : i, B = idx ? idx[i+1] : i + 1, Cc = idx ? idx[i+2] : i + 2; if (!ok[A] || !ok[B] || !ok[Cc]) continue;
+        const ax = sx[A], ay = sy[A], bx = sx[B], by = sy[B], cx = sx[Cc], cy = sy[Cc];
+        const x0 = Math.max(0, Math.floor(Math.min(ax, bx, cx))), x1 = Math.min(gw - 1, Math.floor(Math.max(ax, bx, cx)));
+        const y0 = Math.max(0, Math.floor(Math.min(ay, by, cy))), y1 = Math.min(gh - 1, Math.floor(Math.max(ay, by, cy)));
+        if (x1 - x0 <= 1 && y1 - y0 <= 1) { for (let yy = y0; yy <= y1; yy++) for (let xx = x0; xx <= x1; xx++) occ[yy * gw + xx] = 1; continue; }
+        const d = (bx - ax) * (cy - ay) - (by - ay) * (cx - ax); if (!d) continue;
+        for (let yy = y0; yy <= y1; yy++) for (let xx = x0; xx <= x1; xx++) {
+          const px = xx + 0.5, py = yy + 0.5;
+          const u = ((bx - px) * (cy - py) - (by - py) * (cx - px)) / d, v = ((cx - px) * (ay - py) - (cy - py) * (ax - px)) / d;
+          if (u > -0.6 && v > -0.6 && 1 - u - v > -0.6) occ[yy * gw + xx] = 1;
+        }
+      }
+    }
+    for (const it of items) if (Math.round(it.ta * 4) / 4 === t || (!pts.has(it.a.name) && t === times[times.length - 1])) {
+      const p = scr(tmpV.copy(it.a.mesh.position)); if (p[2] < 1) pts.set(it.a.name, p);
+    }
+  }
+  // the iron's path over each insert in this key
+  setCam(t1 - 0.05);
+  for (const it of items) {
+    const a = it.a; if (!a.dir) continue;
+    const base = tmpV.copy(a.mesh.position).addScaledVector(a.dir, a.top).clone();
+    const m0 = scr(base.clone()), r = Math.hypot(...scr(base.clone().add(new THREE.Vector3(0, 0, 6).applyQuaternion(camera.quaternion))).slice(0, 2).map((v, j) => v - m0[j])) / CELL + 1;
+    for (let d = 0; d <= 100; d += 5) {
+      const p = scr(base.clone().addScaledVector(a.dir, d)), cx = p[0] / CELL, cy = p[1] / CELL;
+      for (let yy = Math.floor(cy - r); yy <= cy + r; yy++) for (let xx = Math.floor(cx - r); xx <= cx + r; xx++) if ((xx + 0.5 - cx) ** 2 + (yy + 0.5 - cy) ** 2 <= r * r) mark(xx, yy);
+    }
+  }
+  camera.position.copy(save.p); camera.quaternion.copy(save.q); camera.updateMatrixWorld();
+
+  // keep clear of the step title, the orbit hint and the edges; one cell of air round the model
+  const res = new Uint8Array(gw * gh);
+  for (let y = 0; y < gh; y++) for (let x = 0; x < gw; x++) {
+    const px = x * CELL, py = y * CELL;
+    if (py < 96 || py > h - 26 || px < 10 || px > w - 12 || (px > w - 250 && py > h - 44)) { res[y * gw + x] = 1; continue; }
+    for (let dy = -1; dy <= 1 && !res[y * gw + x]; dy++) for (let dx = -1; dx <= 1; dx++) { const X = x + dx, Y = y + dy; if (X >= 0 && Y >= 0 && X < gw && Y < gh && occ[Y * gw + X]) { res[y * gw + x] = 1; break; } }
+  }
+
+  // one tag per text, the busiest first, in the free spot nearest its parts
+  const groups = new Map();
+  for (const it of items) { const p = pts.get(it.a.name); if (!p) continue; if (!groups.has(it.text)) groups.set(it.text, { el: it.a.label, ps: [] }); groups.get(it.text).ps.push(p); }
+  const plan = new Map();
+  for (const [text, g] of [...groups].sort((x, y) => y[1].ps.length - x[1].ps.length)) {
+    const el = g.el, wasHidden = el.hidden; el.hidden = false; const bw = el.offsetWidth, bh = el.offsetHeight; el.hidden = wasHidden;
+    const cw = Math.ceil(bw / CELL), ch = Math.ceil(bh / CELL);
+    const ax = g.ps.reduce((s, p) => s + p[0], 0) / g.ps.length, ay = g.ps.reduce((s, p) => s + p[1], 0) / g.ps.length;
+    let best = null, bd = 1e18;
+    for (let y = 0; y + ch <= gh; y++) for (let x = 0; x + cw <= gw; x++) {
+      let free = true;
+      for (let yy = y; yy < y + ch && free; yy++) for (let xx = x; xx < x + cw; xx++) if (res[yy * gw + xx]) { free = false; break; }
+      if (!free) continue;
+      const qx = Math.max(x * CELL, Math.min(ax, x * CELL + bw)), qy = Math.max(y * CELL, Math.min(ay, y * CELL + bh));
+      const dd = (qx - ax) ** 2 + (qy - ay) ** 2 + (y * CELL < ay - 260 || y * CELL > ay + 260 ? 4e4 : 0);
+      if (dd < bd) { bd = dd; best = [x, y]; }
+    }
+    if (!best) best = [2, Math.ceil(110 / CELL) + plan.size * 3];
+    plan.set(text, { x: best[0] * CELL, y: best[1] * CELL, bw, bh });
+    for (let yy = best[1] - 1; yy <= best[1] + ch; yy++) for (let xx = best[0] - 1; xx <= best[0] + cw; xx++) if (xx >= 0 && yy >= 0 && xx < gw && yy < gh) res[yy * gw + xx] = 1;
+  }
+  tagKey = key; tagPlan = plan; return plan;
+}
+
+function layoutTags(shown, plan, ironBox) {
+  const groups = new Map();                       // same tag text: one tag, a leader to each part
+  for (const t of shown) { const k = t.el.textContent; if (!groups.has(k)) groups.set(k, { el: t.el, pts: [] }); groups.get(k).pts.push(t); }
+  let svg = '';
+  for (const [text, g] of groups) {
+    const r = plan.get(text); if (!r) continue;
+    g.el.hidden = false;
+    g.el.style.left = r.x + 'px'; g.el.style.top = r.y + 'px';
+    for (const p of g.pts) {
+      const x0 = Math.max(r.x, Math.min(p.x, r.x + r.bw)), y0 = Math.max(r.y, Math.min(p.y, r.y + r.bh));
+      svg += `<line x1="${x0}" y1="${y0}" x2="${p.x}" y2="${p.y}"/><circle cx="${p.x}" cy="${p.y}" r="4"/>`;
+    }
+  }
+  if (ironBox && ironBox.op > 0.15) {   // break the leader lines where they pass behind the iron
+    const [x0, y0] = ironBox.a0, [x1, y1] = ironBox.a1;
+    svg = `<mask id="ironMask" maskUnits="userSpaceOnUse"><rect x="-9999" y="-9999" width="99999" height="99999" fill="#fff"/>` +
+      `<line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y1}" stroke="#000" stroke-width="${2 * ironBox.rad + 10}" stroke-linecap="round"/></mask><g mask="url(#ironMask)">${svg}</g>`;
+  }
+  leaders.innerHTML = svg;
+}
+
+// camera keys: each step's cam at its start, plus extra keys inside the step; each blends in over 1.5 s
+function camOf(c) {
+  const tgt = c.t || [C[0] + (c.o?.[0] || 0), C[1] + (c.o?.[1] || 0), C[2] + (c.o?.[2] || 0)];
+  return { d: new THREE.Vector3(...nrm(c.d)), r: c.r, t: new THREE.Vector3(...tgt) };
+}
+const KEYS = STEPS.flatMap(s => [{ time: s.t0, ...camOf(s.cam) }, ...(s.cams || []).map(c => ({ time: s.t0 + c.at, ...camOf(c) }))]).sort((a, b) => a.time - b.time);
+function stepAt(T) { let i = 0; STEPS.forEach((s, k) => { if (T >= s.t0) i = k; }); return i; }
+function keyAt(T) { let i = 0; KEYS.forEach((k, j) => { if (T >= k.time) i = j; }); return i; }
+function camAt(T) {
+  const i = keyAt(T), b = KEYS[i], a = KEYS[Math.max(0, i - 1)], k = ease(Math.min(1, (T - b.time) / 1.5));
+  const d = a.d.clone().lerp(b.d, k).normalize(), r = a.r + (b.r - a.r) * k, t = a.t.clone().lerp(b.t, k);
+  return { pos: t.clone().add(d.multiplyScalar(r)), t };
+}
+
+// ---------- panel ----------
+let shownStep = -1, shownPhoto = -1, userCam = false;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function renderInfo(i) {
+  const s = STEPS[i];
+  $('bnum').textContent = s.n; $('btitle').textContent = s.t;
+  $('info').innerHTML = `
+    <div class="kick">Step ${esc(s.n)}</div>
+    <h2>${esc(s.t)}</h2>
+    <div><div class="label">You need</div><div class="chips">${s.need.map(([q, t]) => `<span class="chip">${q ? `<b>${esc(q)}</b>` : ''}${esc(t)}</span>`).join('')}</div></div>
+    <ol>${s.text.map(t => `<li>${esc(t)}</li>`).join('')}</ol>
+    ${s.tip ? `<p class="tip"><strong>${esc(s.tip[0])}</strong> ${esc(s.tip[1])}</p>` : ''}`;
+  document.querySelectorAll('#steps button').forEach((b, k) => { b.classList.toggle('on', k === i); b.setAttribute('aria-selected', k === i); });
+  const on = document.querySelector('#steps button.on'); if (on) on.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+}
+function renderPhoto(i, T) {
+  const s = STEPS[i], ph = s.photos || [];
+  let k = -1;
+  if (ph.length) k = Math.min(ph.length - 1, Math.floor((T - s.t0) / (s.dur / ph.length)));
+  const id = i * 100 + k;
+  if (id === shownPhoto) return; shownPhoto = id;
+  $('stage').classList.toggle('dark', !!s.teardown && k >= 0);
+  if (k < 0) { $('photo').innerHTML = ''; $('bigphoto').classList.remove('on'); return; }
+  const [src, cap] = ph[k];
+  // teardown: the circled photos fill the stage, one at a time
+  const big = $('bigphoto');
+  if (s.teardown) {
+    big.dataset.src = src; big.dataset.cap = cap;
+    big.innerHTML = `<img src="img/${esc(src)}" alt="${esc(cap)}"><span class="zoom">Click to enlarge</span><div class="cap"><span>${esc(cap)}</span><div class="dots">${ph.map((_, j) => `<i class="${j === k ? 'on' : ''}"></i>`).join('')}</div></div>`;
+    big.classList.add('on'); $('photo').innerHTML = ''; return;
+  }
+  big.classList.remove('on');
+  $('photo').innerHTML = `<figure><img src="img/${esc(src)}" alt="${esc(cap)}"><figcaption>${esc(cap)}</figcaption>${ph.length > 1 ? `<div class="dots">${ph.map((_, j) => `<i class="${j === k ? 'on' : ''}"></i>`).join('')}</div>` : ''}</figure>`;
+}
+$('steps').innerHTML = STEPS.map((s, k) => `<button role="tab" data-k="${k}" title="${esc(s.t)}">${esc(s.n)} · ${esc(s.chip || s.t)}</button>`).join('');
+
+// ---------- transport ----------
+let T = 0, playing = false, speed = 1, last = 0, ready = false;
+const scrub = $('scrub'); scrub.max = TOTAL;
+const fmt = x => `${Math.floor(x / 60)}:${String(Math.floor(x % 60)).padStart(2, '0')}`;
+function seek(t, keepCam) {
+  T = Math.max(0, Math.min(TOTAL, t));
+  if (!keepCam) userCam = false;
+}
+function setPlay(p) { playing = p; $('play').textContent = p ? 'Pause' : (T >= TOTAL ? 'Replay' : 'Play'); last = performance.now(); }
+$('play').onclick = () => { if (!playing && T >= TOTAL) seek(0); setPlay(!playing); };
+$('prev').onclick = () => { const i = stepAt(T); seek(T - STEPS[i].t0 > 1.2 ? STEPS[i].t0 : STEPS[Math.max(0, i - 1)].t0); };
+$('next').onclick = () => { const i = stepAt(T); seek(i + 1 < STEPS.length ? STEPS[i + 1].t0 : TOTAL); };
+$('steps').onclick = e => { const b = e.target.closest('button'); if (b) { seek(STEPS[+b.dataset.k].t0); setPlay(true); } };
+scrub.oninput = () => seek(+scrub.value);
+$('speed').onchange = e => { speed = +e.target.value; };
+controls.addEventListener('start', () => { userCam = true; });
+// teardown photo: click (or Enter) to see it full screen; the animation pauses while it's open
+const lb = $('lightbox');
+function openPhoto() {
+  const b = $('bigphoto'); if (!b.classList.contains('on')) return;
+  if (playing) setPlay(false);
+  const full = /^td/.test(b.dataset.src) ? `img/full/${b.dataset.src.replace(/\.jpg$/, '_full.jpg')}` : `img/${b.dataset.src}`;
+  lb.innerHTML = `<img src="${esc(full)}" alt="${esc(b.dataset.cap)}"><div class="cap">${esc(b.dataset.cap)}</div>`; lb.classList.add('on');
+}
+$('bigphoto').addEventListener('click', openPhoto);
+$('bigphoto').addEventListener('keydown', e => { if (e.key === 'Enter') openPhoto(); });
+lb.addEventListener('click', () => lb.classList.remove('on'));
+addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('on'); });
+controls.addEventListener('end', () => { tagGen++; });   // orbiting: find new open spots for the tags
+addEventListener('keydown', e => {
+  if (/INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName) && e.key !== ' ') return;
+  if (e.key === ' ') { e.preventDefault(); $('play').click(); }
+  else if (e.key === 'ArrowRight') $('next').click();
+  else if (e.key === 'ArrowLeft') $('prev').click();
+});
+
+function resize() {
+  const w = stage.clientWidth, h = stage.clientHeight;
+  renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+  tagGen++;
+}
+const ro = new ResizeObserver(resize); ro.observe(stage);
+
+let lastKey = -1;
+function frame(now) {
+  requestAnimationFrame(frame);
+  if (!ready) return;
+  if (playing) { T += (now - last) / 1000 * speed; last = now; if (T >= TOTAL) { T = TOTAL; setPlay(false); } }
+  const i = stepAt(T);
+  const ki = keyAt(T); if (ki !== lastKey) { userCam = false; lastKey = ki; }
+  if (!userCam) { const c = camAt(T); camera.position.copy(c.pos); controls.target.copy(c.t); }
+  controls.update();
+  apply(T, STEPS[i]);
+  if (i !== shownStep) { shownStep = i; renderInfo(i); }
+  renderPhoto(i, T);
+  if (document.activeElement !== scrub) scrub.value = T;
+  $('time').textContent = `${fmt(T)} / ${fmt(TOTAL)}`;
+  renderer.render(scene, camera);
+}
+
+// ---------- state across republish ----------
+const hot = window.claude?.hot;
+hot?.snapshot?.(() => ({ T, playing }));
+
+// ---------- load ----------
+async function load() {
+  const meta = await (await fetch('mesh.json')).json();
+  const total = Math.max(...Object.values(meta).flat().map(p => p.c + p.nv));
+  const res = await fetch('mesh.txt');
+  const b64total = Math.ceil(total / 3) * 4;
+  const reader = res.body.getReader(); const chunks = []; let got = 0;
+  for (;;) {
+    const { done, value } = await reader.read(); if (done) break;
+    chunks.push(value); got += value.length;
+    $('loadbar').style.width = Math.min(100, got / b64total * 100) + '%';
+    $('loadtxt').textContent = `Loading the CAD model… ${(got / 1048576).toFixed(1)} of ${(b64total / 1048576).toFixed(1)} MB`;
+  }
+  const txt = new Uint8Array(got); let o = 0; for (const c of chunks) { txt.set(c, o); o += c.length; }
+  const bin = atob(new TextDecoder().decode(txt));
+  const buf = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) buf[i] = bin.charCodeAt(i);
+  $('loadtxt').textContent = 'Preparing the parts…';
+  await new Promise(r => setTimeout(r, 30));
+  for (const parts of Object.values(meta)) for (const p of parts) buildActor(p, buf.buffer);
+  flipFanScrews();
+  buildChips();
+  buildBracketExtras();
+  buildBladeFace();
+  buildTies();
+  buildCoverScrews();
+  addActs();
+  buildIron();
+  $('load').remove();
+  ready = true; resize();
+  const start = d => { if (d && typeof d.T === 'number') T = Math.min(TOTAL, d.T); setPlay(d && typeof d.playing === 'boolean' ? d.playing : true); };
+  hot?.ready ? hot.ready(start) : start(hot?.data ?? {});
+}
+requestAnimationFrame(frame);
+renderInfo(0); shownStep = 0;
+load().catch(err => { $('loadtxt').textContent = 'The model could not load. Reload the page to try again.'; console.error(err); });
+}
+</script>
+</body>
+</html>
