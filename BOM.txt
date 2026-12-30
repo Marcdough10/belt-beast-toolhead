@@ -9,6 +9,8 @@ BELT BEAST TOOLHEAD
   [Print    ]         1 x  Carriage (combined)
                            Current V7 carriage. The 3MF is one single solid in print orientation
                            (the STEP is 5 bodies; slicers join them)
+                           Check the blade clearance under the cutter: printed face down, Orca fills it
+                           in. Clear it out before fitting the hotend
                            File: Print/Toolhead/Carriage.3mf ; STEP/Toolhead/Carriage.step
   [Print    ]         1 x  CPAP part-cooling duct
                            V7 CPAP duct, inlet tilted 16 deg (clears the D2F switch)
@@ -33,6 +35,9 @@ BELT BEAST TOOLHEAD
   [Buy      ]         1 x  Mellow filament cutter
                            5 mm plate (mounted flipped)
                            File: Model in CAD/Belt Beast assembly.FCStd
+  [Buy      ]         1 x  PTFE tube - hotend
+                           Through the carriage into the Goliath. Fit the hotend first, then cut the PTFE
+                           flush with the base of the blade clearance before the cutter goes on
   [Buy      ]         1 x  D2F micro switch (filament sensor)
                            Mounted horizontal with 2x M2 screws parallel to filament
   [Buy      ]         1 x  Steel ball 6 mm (filament sensor)
@@ -49,8 +54,10 @@ BELT BEAST TOOLHEAD
   [Buy      ]        11 x  M3 heat-set insert (nutsert)
                            Carriage: 4 mount plate + 2 stock block (x 11.2/26.2) + 4 CPAP (2 wings + 2
                            bottom) + 1 front face middle (front cover)
+                           Press each one flush with the face, not deeper
   [Buy      ]         8 x  M2.5 heat-set insert (nutsert)
                            Carriage: 4 top (LGX bracket) + 4 fan pocket floor (hotend fan)
+                           Press each one flush with the face, not deeper
   [Buy      ]         4 x  M2.5 x 10 SHCS - LGX bracket to carriage
                            6 mm bracket wall + 4 mm into the carriage insert
   [Buy      ]         4 x  M2.5 x 10 SHCS - LGX Lite to bracket
@@ -90,6 +97,11 @@ BELT BEAST TOOLHEAD
                            insert
   [Reuse    ]         1 x  Brass standoff 13 mm (stock IR3 V2 toolhead PCB)
                            The one removed with the stock PCB; refit at PCB hole C. No standoffs to buy
+  [Reuse    ]         4 x  Brass standoff M3 x 5 (stock IR3 V2, under the toolhead PCB)
+                           Stock. They stay on the stock carriage block; the PCB mounts on them
+  [Reuse    ]         1 x  M3 screw - toolhead PCB (stock)
+                           One of the stock PCB screws from the teardown. Refit it in the hole to the right
+                           of C
   [Print    ]         1 x  Left cutter clip (cutter ramp)
                            Clips on the left end block; the Mellow cutter lever hits it to cut
                            File: Print/Toolhead/Left cutter clip.3mf ; STEP/Toolhead/Left cutter clip.step

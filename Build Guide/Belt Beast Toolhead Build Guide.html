@@ -247,25 +247,29 @@ footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--li
         <li>Right side: 4 M2.5 inserts in the floor of the fan pocket.</li>
         <li>Back face: 4 M3 inserts for the CPAP duct.</li>
         <li>Top face: 4 M2.5 inserts for the LGX bracket.</li>
-        <li>Press each one in straight, square to the face, until it sits flush.</li>
+        <li>Press each one in straight, square to the face, until it sits flush. Don't push it past flush.</li>
       </ol>
       <p class="tip"><strong>Tip.</strong> Do all the inserts now. Most of them are hard to reach once the hotend and duct are on.</p>
     </div>
   </article>
 
   <article class="step" id="step-2">
-    <div class="step-head"><span class="step-num">02</span><h3>Hotend and filament cutter</h3></div>
+    <div class="step-head"><span class="step-num">02</span><h3>Hotend, PTFE and filament cutter</h3></div>
     <div class="step-body">
       <div class="step-img"><img src="images/t02_hotend_cutter.png" alt="Back view: Goliath hotend under the carriage, Mellow cutter on top, four M2.5 screws through both."></div>
       <div class="step-text">
-        <div class="need"><span class="label">You need</span><div class="chips"><span class="chip">Goliath hotend</span><span class="chip">IR3 V2 nozzle</span><span class="chip">Mellow cutter</span><span class="chip">ALPS wafer (optional)</span><span class="chip"><b>4x</b>M2.5 x 16 SHCS</span></div></div>
+        <div class="need"><span class="label">You need</span><div class="chips"><span class="chip">Goliath hotend</span><span class="chip">IR3 V2 nozzle</span><span class="chip">PTFE tube</span><span class="chip">Mellow cutter</span><span class="chip">ALPS wafer (optional)</span><span class="chip"><b>4x</b>M2.5 x 16 SHCS</span></div></div>
         <ol class="do">
-          <li>Set the Mellow cutter on top of the carriage, flipped so its lever points left.</li>
+          <li>Check the clearance space under the cutter blade on top of the carriage. If the carriage was printed face down, Orca fills it in: clear it out so the blade moves freely.</li>
           <li>If you're fitting the ALPS, its 3 mm load cell wafer goes between the top of the hotend heatsink and the carriage.</li>
-          <li>Hold the Goliath under the carriage and run the 4 M2.5 x 16 screws down through the cutter and carriage into the Goliath's top disk.</li>
+          <li>The hotend goes on first. Hold the Goliath under the carriage and push the PTFE down through the carriage into the hotend.</li>
+          <li>Cut the PTFE flush with the base of the blade clearance.</li>
+          <li>Set the Mellow cutter on top of the carriage, flipped so its lever points left.</li>
+          <li>Run the 4 M2.5 x 16 screws down through the cutter and carriage into the Goliath's top disk.</li>
         </ol>
         <p class="tip"><strong>Use the long nozzle.</strong> Use the IdeaFormer IR3 V2 nozzle: M6, 7 mm thread, 15 mm long. A standard V6 nozzle is shorter, which puts the heater block and duct too close to the belt.</p>
         <p class="tip"><strong>No ALPS?</strong> Just leave the wafer out. Nothing else changes in the build, G-code or print.</p>
+        <p class="tip"><strong>Hotend before cutter.</strong> The PTFE is cut to length at the base of the blade clearance, so the hotend and PTFE go in before the cutter covers it.</p>
       </div>
     </div>
   </article>
@@ -295,12 +299,12 @@ footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--li
       <div class="step-text">
         <div class="need"><span class="label">You need</span><div class="chips"><span class="chip">LGX bracket</span><span class="chip">LGX Lite V2</span><span class="chip">D2F switch</span><span class="chip">6 mm steel ball</span><span class="chip"><b>2x</b>M2 x 10</span><span class="chip"><b>4x</b>M2.5 x 10 SHCS</span><span class="chip">ALPS board</span></div></div>
         <ol class="do">
-          <li>Drop the 6 mm steel ball into its seat in the bracket.</li>
+          <li>Do everything under the bracket first. Drop the 6 mm steel ball into its seat in the bracket.</li>
           <li>Mount the D2F switch flat, with its 2 M2 x 10 screws running parallel to the filament path.</li>
-          <li>Seat the LGX on the bracket and fix it with 4 M2.5 x 10 screws through the bracket wall into the LGX.</li>
           <li>Fit the ALPS board offset to the left, so its USB-C port clears the extruder.</li>
+          <li>Then seat the LGX on the bracket and fix it with 4 M2.5 x 10 screws through the bracket wall into the LGX.</li>
         </ol>
-        <p class="tip"><strong>Order matters.</strong> Bolt the extruder to the bracket first, on the bench. The bracket goes on the carriage in the next step.</p>
+        <p class="tip"><strong>Order matters.</strong> Fit the ball, switch and ALPS board under the bracket while you can still see and reach them, then the LGX, all on the bench. The bracket goes on the carriage in the next step.</p>
       </div>
     </div>
   </article>
@@ -449,8 +453,9 @@ footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--li
       <div class="step-text">
         <div class="need"><span class="label">You need</span><div class="chips"><span class="chip">1.5 mm hex key</span></div></div>
         <ol class="do">
-          <li>Remove the 3 screws and the brass standoff from the PCB.</li>
-          <li>Keep the PCB and the brass standoff. Both go back on the new toolhead.</li>
+          <li>Remove the 3 screws and the 13 mm brass standoff from the PCB.</li>
+          <li>Keep the PCB, the brass standoff and the screws. They all go back on the new toolhead.</li>
+          <li>Leave the small brass standoffs under the PCB on the carriage block. They are stock and stay there.</li>
         </ol>
       </div>
     </div>
@@ -464,7 +469,7 @@ footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--li
         <div class="need"><span class="label">You need</span><div class="chips"><span class="chip">2.5 mm hex key</span></div></div>
         <ol class="do">
           <li>Remove the 2 M3 screws in the center of the stock carriage block. The old toolhead comes off.</li>
-          <li>The carriage block and its 1.5 mm mount plate stay on the X rods. Don't take them off and don't touch the belts.</li>
+          <li>The carriage block, its 1.5 mm mount plate and the small brass standoffs stay on the X rods. Don't take them off and don't touch the belts.</li>
         </ol>
         <p class="tip"><strong>That's all.</strong> No more teardown is needed. The new toolhead bolts straight onto the block.</p>
       </div>
@@ -496,14 +501,15 @@ footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--li
     <div class="step-body">
       <div class="step-img"><img src="images/t09_pcb.png" alt="Straight-on view: the stock toolhead PCB, with the stock brass standoff at the center hole."></div>
       <div class="step-text">
-        <div class="need"><span class="label">You need</span><div class="chips"><span class="chip">Stock toolhead PCB</span><span class="chip">Stock 13 mm brass standoff</span></div></div>
+        <div class="need"><span class="label">You need</span><div class="chips"><span class="chip">Stock toolhead PCB</span><span class="chip">Stock 13 mm brass standoff</span><span class="chip">Stock PCB screw</span></div></div>
         <ol class="do">
-          <li>Take the stock PCB and the brass standoff you removed in the teardown.</li>
-          <li>Mount the board, with the plugs at the bottom.</li>
+          <li>Take the stock PCB, the brass standoff and the screws you removed in the teardown.</li>
+          <li>Mount the board on the small brass standoffs that stayed on the stock carriage block, with the plugs at the bottom.</li>
           <li>Refit the stock 13 mm brass standoff at the center hole (C). The front cover screws into it.</li>
+          <li>Put one of the stock screws back in the hole to the right of C.</li>
           <li>Plug in the 4 plugs along the bottom edge, left to right: extruder, hotend fan, thermistor, heater (same as step 12).</li>
         </ol>
-        <p class="tip"><strong>Nothing to buy.</strong> The stock standoff is the right height, so no extra standoffs or washers are needed.</p>
+        <p class="tip"><strong>Nothing to buy.</strong> The stock standoffs and screws are reused, so no extra standoffs or washers are needed.</p>
       </div>
     </div>
   </article>
