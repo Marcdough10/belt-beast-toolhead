@@ -10,9 +10,9 @@ A toolhead upgrade for the **IdeaFormer IR3 V2** belt printer, by **Marcus Dough
 
 ## Assembly animation
 
-**[Assembly Animation/](Assembly%20Animation/)**: the whole build animated in 3D from the FreeCAD assembly, step by step, with the teardown photos. Drag to orbit, scroll to zoom.
+**[Watch the assembly animation](https://marcdough10.github.io/belt-beast-toolhead/Assembly%20Animation/)**: the whole build animated in 3D from the FreeCAD assembly, step by step, with the teardown photos. Drag to orbit, scroll to zoom. It runs in the browser, nothing to install.
 
-It loads its model with the browser's fetch, so it won't open straight from the file. Serve the folder and open it:
+The files are in [`Assembly Animation/`](Assembly%20Animation/). To run your own copy offline, serve that folder (it loads its model with fetch, so it won't open straight from the file):
 
 ```bash
 cd "Assembly Animation" && python3 -m http.server 8000
@@ -44,7 +44,7 @@ Then go to http://localhost:8000.
 | Folder | Contents |
 |---|---|
 | `Build Guide/` | Guide as PDF and HTML |
-| `Assembly Animation/` | 3D assembly animation (open through a local web server) |
+| `Assembly Animation/` | 3D assembly animation ([live page](https://marcdough10.github.io/belt-beast-toolhead/Assembly%20Animation/)) |
 | `Print/` | Print-ready 3MF files |
 | `STEP/` | The same parts as STEP |
 | `CAD/` | FreeCAD file of the full printer assembly |
